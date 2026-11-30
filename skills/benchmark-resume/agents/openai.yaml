@@ -1,0 +1,14 @@
+interface:
+  display_name: Resume Market Benchmark
+  short_description: Compare peer evidence and recover overlooked resume details.
+  default_prompt: Use $benchmark-resume to benchmark my resume, interview me about
+    existing work, and export a Word draft.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
