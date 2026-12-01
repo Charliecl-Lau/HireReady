@@ -2,7 +2,21 @@
 
 Benchmark and refine your resume against peers at a similar career stage.
 
-## Copy and paste to get started
+## Use on the web
+
+| Website | Set up HireReady |
+| --- | --- |
+| [Claude](https://claude.ai/) | Download the [Claude skill ZIP](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.zip). With code execution enabled, open the skills manager, choose **Upload a skill**, select the ZIP and enable it. [Claude setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| [Gemini](https://gemini.google.com/) | Create a Gem named **HireReady**. Download the [workflow file](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt) and add it under **Knowledge**. For instructions, enter “Follow the HireReady workflow in your knowledge file when reviewing the resume attached in chat.” Save and open the Gem. [Gem setup guide](https://support.google.com/gemini/answer/15146780) |
+| [Grok](https://grok.com/) | Download the [workflow file](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt). Attach it alongside your resume in a Grok chat. Include the workflow file again when starting a fresh chat. [Grok file uploads](https://docs.x.ai/grok/faq) |
+
+Attach your resume in the conversation and send:
+
+> Use HireReady to compare my resume with peers at my career stage and help me improve it.
+
+Browsing and file export depend on the tools available in the conversation. To refresh your website setup after a skill update, download the current file and replace the previous copy.
+
+## Start in a local agent
 
 Attach your PDF or Word resume and send this prompt to your agent.
 
