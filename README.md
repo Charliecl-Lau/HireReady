@@ -1,14 +1,38 @@
 # Resume Market Benchmark
 
-“Helped build the reporting pipeline” leaves a hiring manager guessing about the work. In an illustrative interview, the candidate explains that they traced duplicate records to retries and changed how the importer handled repeated events. The revised bullet reads: “Traced duplicate records to retried imports and updated the importer to handle repeated events.” No invented metric is needed. The question that uncovered the contribution was “What went wrong on a real run, and which part did you change?”
+## Copy and paste to get started
 
-## Try it
+```text
+Install the Resume Market Benchmark skill and use it to benchmark my resume.
 
-Open [the skill prompt](skills/benchmark-resume/SKILL.md) and use it in an assistant with web research and Word document creation. In a Codex project, copy the benchmark-resume directory under .agents/skills/ and invoke $benchmark-resume.
+Target role: [job title]
+Location: [city, region, or remote]
+Resume: [attach your PDF or Word resume]
+```
 
-- **Fix a bullet.** Paste one bullet and the target role. The assistant records its first reading, asks about the detail that would change the edit, and shows the original and revised wording.
-- **Benchmark a resume.** Attach a resume and optionally name a role, location or company. The assistant researches at least 50 verified peers before estimating percentiles. Each employer judgment reports how many actually matched the market and how many had a verified outcome. Sparse evidence can still leave a judgment unresolved.
+If the skill is already installed, the assistant can use it directly. If your
+client cannot install from a chat prompt, install the bundled skill once, then
+use the same prompt. In Codex, copy the entire `skills/benchmark-resume` folder
+into your personal `.agents/skills/` directory as in the previous version, or
+into the project's `.agents/skills/` folder for project-only use. Start a new
+session and invoke `$benchmark-resume`. Keep its bundled assets alongside
+`SKILL.md`.
 
-The full report covers market position, tiers, a weighted scorecard, employer fit, every bullet, project selection, prioritized edits, the reference database and limitations. Interview answers can update the underlying assessment while the original first read remains available for comparison. Say “export now” to receive an editable Word resume based on the confirmed material when a resume has been supplied.
+## What happens
 
-Public career histories form a selected sample. Estimated tiers are recruiter judgments, and a completed interview can still leave some qualifications unknown.
+1. The assistant records what a recruiter sees in the original resume.
+2. It checks what can be extracted in reading order and flags parsing or
+   role-match issues. A job posting is optional; supplying one helps ground a
+   posting-specific comparison. No resume is sent to a third-party scanner.
+3. It researches verified peers, audits every bullet, and asks targeted
+   questions about existing experience. With fewer than 50 verified peers, it
+   withholds percentiles. The public sample never establishes population cutoffs.
+4. It delivers a report with ATS findings, market comparisons, the bullet audit
+   and sources. The ATS findings are not an employer's actual ATS score.
+5. Say “export now” at any point to receive a separately editable Word resume
+   using confirmed details. The workflow rechecks the exported text order.
+
+For a quick edit, ask “Use `$benchmark-resume` to refine this bullet for [role]”
+and paste the bullet. A focused edit does not require market research.
+
+[Full skill instructions](skills/benchmark-resume/SKILL.md)

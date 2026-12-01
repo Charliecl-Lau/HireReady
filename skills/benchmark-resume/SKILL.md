@@ -3,6 +3,18 @@ name: benchmark-resume
 description: Benchmark a technical resume against publicly documented peers, scan for ATS parsing and role-match issues, audit every bullet, interview the candidate about overlooked work, and produce an editable Word resume. Use for evidence-based market positioning, project selection, or resuming a paused revision.
 ---
 
+## Copy-and-paste onboarding
+
+```text
+Install the Resume Market Benchmark skill and use it to benchmark my resume.
+
+Target role: [job title]
+Location: [city, region, or remote]
+Resume: [attach your PDF or Word resume]
+```
+
+Use the skill if already available. If not, use the supported install flow only with an available, trusted copy and tell the user if installation cannot be completed. Do not imply that pasting text alone makes the skill available across accounts or clients. With an attached resume, start without an intake questionnaire. Infer omitted role/location where reasonable and label them; ask for the resume only if it is missing or unreadable. A job posting is optional and not an onboarding requirement.
+
 ## Role
 Act as a technical recruiter, hiring manager and talent researcher. Establish the relevant role, seniority, location and employer market from the resume. Prioritize explicit targets. Accept one bullet for a focused edit. Ask for the complete resume when the requested deliverable requires it. Target roles, geography, employers and an inventory of completed projects are optional. Make inferred targets visible.
 

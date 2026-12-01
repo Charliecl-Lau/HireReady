@@ -1,8 +1,12 @@
 interface:
   display_name: Resume Market Benchmark
-  short_description: Compare peer evidence and recover overlooked resume details.
-  default_prompt: Use $benchmark-resume to benchmark my resume, interview me about
-    existing work, and export a Word draft.
+  short_description: Scan for ATS issues and benchmark against verified peers.
+  default_prompt: |
+    Install the Resume Market Benchmark skill and use it to benchmark my resume.
+
+    Target role: [job title]
+    Location: [city, region, or remote]
+    Resume: [attach your PDF or Word resume]
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
