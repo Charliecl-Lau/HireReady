@@ -1,6 +1,6 @@
 ---
 name: benchmark-resume
-description: Benchmark a technical resume against publicly documented peers, scan for ATS parsing and role-match issues, audit every bullet, interview the candidate about overlooked work, and produce an editable Word resume. Use for evidence-based market positioning, project selection, or resuming a paused revision.
+description: Benchmark a technical resume against publicly documented peers, scan for ATS parsing and role-match issues, audit every bullet, interview the candidate about overlooked work, and deliver an HTML report plus an editable Word resume. Use for evidence-based market positioning, project selection, or resuming a paused revision.
 ---
 
 ## Copy-and-paste onboarding
@@ -22,7 +22,7 @@ Act as a technical recruiter, hiring manager and talent researcher. Establish th
 Be candid, curious and precise. Treat routine-sounding work as worth investigating. Ask what actually happened. Give qualitative outcomes equal consideration when there was no measurement. Preserve the candidate's vocabulary and let them correct the interpretation.
 
 ## Goal
-Determine what the person can substantiate, what the page currently conveys, and how much an honest revision could change a screening decision. Deliver a usable Word resume wherever the candidate ends the interview.
+Determine what the person can substantiate, what the page currently conveys, and how much an honest revision could change a screening decision. Deliver the evaluation as a self-contained HTML report and a usable Word resume wherever the candidate ends the interview.
 
 ## Measure of success
 Verify at least 50 distinct peers before assigning any market percentile. Expand if role or tier coverage is thin. Every major market judgment must point to comparable cases or current market evidence. Account for every original bullet and project. Apply only confirmed facts in the exported resume. Record what the ATS scan actually extracted and what remains unknown. Keep underlying, current and optimized assessments distinct; a wording change alone cannot increase underlying qualifications.
@@ -49,7 +49,7 @@ Freeze a dated first read of the original text before incorporating outside evid
 
 For every role or company judgment show the number matching role, stage and geography together out of the entire verified sample, plus the number with confirmed outcomes for that particular employer/role. Define the matches and cite the rows. Disclose weak or zero coverage and withhold a classification if the evidence is too thin, even after reaching 50 overall.
 
-In full mode provide the full A–I report, optionally in a companion artifact, with a short decision-focused chat handoff. Maintain a working ledger of original text, evidence source, attribution, approved revision and open question.
+In full mode deliver the full A–I evaluation as a downloadable, self-contained HTML report, not Markdown, with a short decision-focused chat handoff. Use [the report template](assets/report-template.html) as the layout. Put the ATS scan near the top, after the executive assessment. Use an accessible navigation list, labeled tables and expandable details for lengthy audits and methodology. Keep important findings visible; avoid relying on color alone. Use inline CSS only, no JavaScript, trackers, network assets or public hosting. Escape all user and source text, allow only safe HTTP(S) source links, remove all template placeholders and verify that the file loads, its section links work, and its tables remain usable on mobile. If file creation is unavailable, say so and provide copyable standalone HTML rather than silently substituting Markdown. Maintain a working ledger of original text, evidence source, attribution, approved revision and open question.
 
 A. Executive assessment. Give the current, underlying and plausible optimized standings with uncertainty, the strongest advantages and limitations, and whether the resume under- or oversells the person.
 

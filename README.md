@@ -27,8 +27,9 @@ session and invoke `$benchmark-resume`. Keep its bundled assets alongside
 3. It researches verified peers, audits every bullet, and asks targeted
    questions about existing experience. With fewer than 50 verified peers, it
    withholds percentiles. The public sample never establishes population cutoffs.
-4. It delivers a report with ATS findings, market comparisons, the bullet audit
-   and sources. The ATS findings are not an employer's actual ATS score.
+4. It delivers a downloadable HTML report with ATS findings, market comparisons,
+   the bullet audit and sources. Open it in your browser; it needs no hosting
+   or network assets. The ATS findings are not an employer's actual ATS score.
 5. Say “export now” at any point to receive a separately editable Word resume
    using confirmed details. The workflow rechecks the exported text order.
 
