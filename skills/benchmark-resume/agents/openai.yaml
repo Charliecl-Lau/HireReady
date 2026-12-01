@@ -1,12 +1,8 @@
 interface:
-  display_name: Resume Market Benchmark
+  display_name: HireReady
   short_description: Scan for ATS issues and benchmark against verified peers.
   default_prompt: |
-    Install the Resume Market Benchmark skill and use it to benchmark my resume.
-
-    Target role: [job title]
-    Location: [city, region, or remote]
-    Resume: [attach your PDF or Word resume]
+    Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and help me improve it.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

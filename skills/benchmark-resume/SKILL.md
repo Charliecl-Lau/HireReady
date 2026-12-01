@@ -6,11 +6,7 @@ description: Benchmark a technical resume against publicly documented peers, sca
 ## Copy-and-paste onboarding
 
 ```text
-Install the Resume Market Benchmark skill and use it to benchmark my resume.
-
-Target role: [job title]
-Location: [city, region, or remote]
-Resume: [attach your PDF or Word resume]
+Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and help me improve it.
 ```
 
 Use the skill if already available. If not, use the supported install flow only with an available, trusted copy and tell the user if installation cannot be completed. Do not imply that pasting text alone makes the skill available across accounts or clients. With an attached resume, start without an intake questionnaire. Infer omitted role/location where reasonable and label them; ask for the resume only if it is missing or unreadable. A job posting is optional and not an onboarding requirement.
@@ -86,4 +82,4 @@ Use these entry points:
 Follow the answer rather than asking the whole list. For a number, establish baseline, denominator, time window and attribution. If unavailable, retain an accurate qualitative claim. Show the revised bullet alongside its original and explain what changed. Update the ledger, ranking and working draft; leave unrelated sections intact. Offer another question or export. On return, resume from the last confirmed draft and outstanding question.
 
 ### Word delivery
-At any explicit stopping point (“that's enough”, “export now”, or equivalent), stop interviewing and generate the current editable .docx using the Word/documents skill. Honor an explicit request to pause without export. An unanswered question does not authorize inventing its answer. Preserve original supported content for unresolved entries. Use simple headings, editable single-column text and working links. Render and inspect every page, repeat the ATS extraction checks, verify reading order, dates, names, links and factual fidelity; correct clipping or awkward page breaks. Deliver the Word file, with unresolved details separately in chat. Do not make completion of research or the interview a prerequisite for an early export.
+At any explicit stopping point (“that's enough”, “export now”, or equivalent), stop interviewing and generate the current editable .docx using the host document tools or a local DOCX writer. Honor an explicit request to pause without export. An unanswered question does not authorize inventing its answer. Preserve original supported content for unresolved entries. Use simple headings, editable single-column text and working links. Render and inspect every page, repeat the ATS extraction checks, verify reading order, dates, names, links and factual fidelity; correct clipping or awkward page breaks. Deliver the Word file, with unresolved details separately in chat. Do not make completion of research or the interview a prerequisite for an early export.

@@ -1,22 +1,27 @@
-# Resume Market Benchmark
+# HireReady
+
+Benchmark and refine your resume against peers at a similar career stage.
 
 ## Copy and paste to get started
 
-```text
-Install the Resume Market Benchmark skill and use it to benchmark my resume.
+Attach your PDF or Word resume and send this prompt to your agent.
 
-Target role: [job title]
-Location: [city, region, or remote]
-Resume: [attach your PDF or Word resume]
+```text
+Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and help me improve it.
 ```
 
-If the skill is already installed, the assistant can use it directly. If your
-client cannot install from a chat prompt, install the bundled skill once, then
-use the same prompt. In Codex, copy the entire `skills/benchmark-resume` folder
-into your personal `.agents/skills/` directory as in the previous version, or
-into the project's `.agents/skills/` folder for project-only use. Start a new
-session and invoke `$benchmark-resume`. Keep its bundled assets alongside
-`SKILL.md`.
+## Install in your agent
+
+From a downloaded or cloned copy of HireReady, run the command for your agent. The Python 3 installer copies the skill and report template into your personal skills folder. It reports an existing installation before writing.
+
+| Agent | Install | Start a review |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python install.py claude` | Run `/benchmark-resume` with your resume file path. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `python install.py gemini` | Run `/skills reload`, then ask Gemini to use benchmark-resume on your resume file. |
+| [Grok Build](https://docs.x.ai/build/features/skills-plugins-marketplaces) | `python install.py grok` | Start a session and run `/benchmark-resume` with your resume file path. |
+| Codex | Copy `skills/benchmark-resume` into `~/.agents/skills/`. | Start a session and invoke `$benchmark-resume`. |
+
+Gemini CLI also supports direct installation from GitHub with `gemini skills install https://github.com/Charliecl-Lau/HireReady.git --path skills/benchmark-resume`.
 
 ## What happens
 
