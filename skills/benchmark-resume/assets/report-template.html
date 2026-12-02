@@ -15,34 +15,46 @@ a{color:#1c5743;text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visib
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:29rem}caption{text-align:left;font-weight:700;padding:.2rem 0 .5rem}th,td{border-bottom:1px solid #dce3dc;text-align:left;vertical-align:top;padding:.65rem}thead{background:#ecf2ee}
 summary{cursor:pointer;font-weight:700;padding:.35rem 0}p:last-child{margin-bottom:0}
 @media print{body{max-width:none;padding:0;background:white}nav{display:none}header,section{border:0;padding:0}table{min-width:0}h2{break-after:avoid}}
+
+input[name=view]{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+label{display:inline-block;padding:.55rem .85rem;border:1px solid #3b5547;border-radius:.45rem;margin:0 .35rem .9rem 0;cursor:pointer}
+input:checked+label{background:#1c5743;color:#fff}
+input:focus-visible+label{outline:3px solid #1c5743;outline-offset:2px}
+.view{display:none}
+#market-tab:checked~#market,#audit-tab:checked~#audit{display:block}
+@media print{.view{display:block}label{display:none}}
 </style>
 </head>
 <body>
 <header><p class="eyebrow">Candidate report</p><h1>HireReady</h1><p><!-- REPORT_CONTEXT --></p></header>
-<nav aria-label="Report sections"><ul>
-<li><a href="#summary">Assessment</a></li><li><a href="#ats">ATS scan</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#scorecard">Scorecard</a></li><li><a href="#employers">Employer fit</a></li><li><a href="#bullets">Bullet audit</a></li><li><a href="#projects">Projects</a></li><li><a href="#edits">Priority edits</a></li><li><a href="#peers">Peer database</a></li><li><a href="#method">Methodology</a></li>
-</ul></nav>
+
 <main>
+<input type="radio" name="view" id="market-tab" aria-controls="market" checked>
+<label for="market-tab">Market assessment</label>
+<input type="radio" name="view" id="audit-tab" aria-controls="audit">
+<label for="audit-tab">Resume audit &amp; fixes</label>
+<div class="view" id="market">
 <section id="summary"><h2>A. Executive assessment</h2><!-- SUMMARY --></section>
-<section id="ats"><h2>ATS scan</h2><p><!-- ATS_METHOD --></p>
+<section id="ats"><h2>B. ATS scan</h2><p><!-- ATS_METHOD --></p>
 <div class="table-wrap" role="region" aria-label="ATS findings table" tabindex="0"><table>
 <caption>Screening and parsing checks</caption><thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Evidence</th><th scope="col">Recommended fix</th></tr></thead>
 <tbody><!-- ATS_ROWS --></tbody></table></div>
-<p><!-- DEMAND_SAMPLE_SCOPE_DATE_AND_SOURCES --></p>
-<div class="table-wrap" role="region" aria-label="Job posting demand" tabindex="0"><table>
-<caption>Requirements in the reviewed postings</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Frequency by requirement type</th><th scope="col">Posting sources</th><th scope="col">Resume match and evidence</th></tr></thead>
-<tbody><!-- DEMAND_ROWS --></tbody></table></div></section>
-<section id="benchmark"><h2>B. Benchmark matrix</h2><!-- BENCHMARK --></section>
-<section id="scorecard"><h2>C. Scorecard</h2><!-- SCORECARD --></section>
-<section id="employers"><h2>D. Employer fit</h2><!-- EMPLOYERS --></section>
+</section>
+<section id="benchmark"><h2>C. Market benchmark matrix</h2><!-- BENCHMARK --></section>
+<section id="scorecard"><h2>Weighted candidate scorecard</h2><!-- SCORECARD --></section>
+<section id="employers"><h2>D. Company benchmarks from current postings</h2><!-- EMPLOYERS --></section>
+<section id="peers"><h2>H. Peer database</h2><details><summary>Browse verified peers</summary><!-- PEERS --></details></section>
+</div>
+<div class="view" id="audit">
 <section id="bullets"><h2>E. Bullet audit</h2><details><summary>Review each bullet</summary><!-- BULLETS --></details></section>
-<section id="projects"><h2>F. Project selection</h2><!-- PROJECTS --></section>
+
 <section id="edits"><h2>G. Priority edits</h2><!-- EDITS -->
 <div class="table-wrap" role="region" aria-label="Top edits made" tabindex="0"><table>
 <caption>Top edits made to the draft</caption><thead><tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">What this makes clearer and why</th></tr></thead>
 <tbody><!-- TOP_EDIT_ROWS --></tbody></table></div></section>
-<section id="peers"><h2>H. Peer database</h2><details><summary>Browse verified peers</summary><!-- PEERS --></details></section>
-<section id="method"><h2>I. Methodology</h2><details><summary>Read the research methodology and limitations</summary><!-- METHOD --></details></section>
+
+
+</div>
 </main>
 </body>
 </html>

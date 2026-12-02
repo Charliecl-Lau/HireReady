@@ -32,7 +32,6 @@ In full mode, scan the **original submitted file** after freezing the first read
 - **Role match.** If given a posting or URL, use its actual accessible text to separate must-haves and preferred skills. Otherwise, use a clearly labeled role-level checklist from accessible current market evidence; if unavailable, report role match as not verified. Mark each requirement supported, unclear, or not evidenced and cite the resume line or section. Suggest synonyms or phrasing only when factually supported. Never keyword-stuff or claim an undocumented skill.
 - **Report results.** Show source file type, extraction method and limits, then a compact findings table with area, status (Pass, Review, or Not verified), evidence and recommended fix. Plain text allows content checks only; image-only or unreadable input makes text parsing unverified unless a selectable layer can actually be extracted. Label any OCR separately; it does not establish that an ATS can read the original. If no parser or rendering tool is available, disclose the limitation. Do not upload the resume to a third-party ATS service. This is a local screening approximation, not a vendor score, pass guarantee or hiring prediction.
 
-In full mode, add a demand table to the ATS scan using accessible current postings for the target role, stage and location. State the scope, date checked, and number of distinct postings reviewed. Link the postings and identify which support each row. Count duplicate listings once and count each requirement once per posting. Show required and preferred counts separately out of the same sample (leave unspecified wording unclassified). Match each row to the frozen resume with a status and line or section. Keep the supplied job's role-match assessment distinct from sample frequency. For one posting, label the result specific to that job. For zero, replace the table with a short evidence limitation. Never infer a market-wide rate from the sample.
 
 ## Output format
 Route by intent. For “benchmark my resume,” begin with the full evaluation. For “fix this bullet,” start the interview immediately and return the before/after and the one fact that would change it. If intent is ambiguous, offer both entry points. Permit switching without repeating answered questions.
@@ -41,19 +40,19 @@ Freeze a dated first read of the original text before incorporating outside evid
 
 For every role or company judgment show the number matching role, stage and geography together out of the entire verified sample, plus the number with confirmed outcomes for that particular employer/role. Define the matches and cite the rows. Disclose weak or zero coverage and withhold a classification if the evidence is too thin, even after reaching 50 overall.
 
-In full mode deliver the full A–I evaluation as a downloadable, self-contained HTML report, not Markdown, with a short decision-focused chat handoff. Use the HTML template appended below as the layout. Put the ATS scan near the top, after the executive assessment. Use an accessible navigation list, labeled tables and expandable details for lengthy audits and methodology. Keep important findings visible; avoid relying on color alone. Use inline CSS only, no JavaScript, trackers, network assets or public hosting. Escape all user and source text, allow only safe HTTP(S) source links, remove all template placeholders and verify that the file loads, its section links work, and its tables remain usable on mobile. If file creation is unavailable, say so and provide copyable standalone HTML rather than silently substituting Markdown. Maintain a working ledger of original text, evidence source, attribution, approved revision and open question.
+In full mode deliver the two-tab evaluation as a downloadable, self-contained HTML report, not Markdown, with a short decision-focused chat handoff. Use the HTML template appended below as the layout. Put the ATS scan near the top, after the executive assessment. Use CSS-only, keyboard-operable tabs, labeled tables and expandable bullet audits. Keep important findings visible; avoid relying on color alone. Use inline CSS only, no JavaScript, trackers, network assets or public hosting. Escape all user and source text, allow only safe HTTP(S) source links, remove all template placeholders and verify that the file loads, its section links work, and its tables remain usable on mobile. If file creation is unavailable, say so and provide copyable standalone HTML rather than silently substituting Markdown. Maintain a working ledger of original text, evidence source, attribution, approved revision and open question.
 
-A. Executive assessment. Give the current, underlying and plausible optimized standings with uncertainty, the strongest advantages and limitations, and whether the resume under- or oversells the person.
+A. Executive assessment. Lead with the resume percentile and uncertainty when defensible, followed by strengths and advantages, limitations, and the overall resume verdict. Give the current, underlying and plausible optimized standings with uncertainty, the strongest advantages and limitations, and whether the resume under- or oversells the person.
 
-B. Benchmark matrix. Columns: dimension, top 1%, top 5%, top 25%, top 50%, candidate. Cover education, professional scope, project complexity, research and engineering depth, ownership, impact, external validation, communication and roles secured. Explain adjacent-tier differences with cited examples. Judge presentation only for peers whose resumes you inspected.
+B. ATS scan. Show local parsing findings and their limits.
 
-C. Scorecard. Score professional experience 20%, technical depth 20%, project complexity 15%, impact 15%, ownership 10%, research 10%, education 5%, external validation 5%. Explain any role-specific adjustments before scoring and total weights to 100%. Per row give score /100, percentile range if defensible, resume evidence, peer comparison, strengths, limitations and confidence. Show weighted total as sum of score × fractional weight.
+C. Market benchmark matrix. Columns: dimension, top 1%, top 5%, top 25%, top 50%, candidate. Cover education, professional scope, project complexity, research and engineering depth, ownership, impact, external validation, communication and roles secured. Explain adjacent-tier differences with cited examples. Judge presentation only for peers whose resumes you inspected.
 
-D. Employer fit. Cover frontier labs, major tech, established AI, growth and early startups, research labs and other relevant employers. For each show company, role, successful comparable candidates, what their work demonstrated, differences, rationale and confidence. Label highly competitive reach, competitive reach, realistic target or strong relative fit. Where outcomes cannot be substantiated, mark insufficient evidence. These are relative assessments; interviews, demand, referrals and eligibility remain unknown.
+Include the candidate scorecard below the benchmark matrix. Score professional experience 20%, technical depth 20%, project complexity 15%, impact 15%, ownership 10%, research 10%, education 5%, external validation 5%. Explain any role-specific adjustments before scoring and total weights to 100%. Per row give score /100, percentile range if defensible, resume evidence, peer comparison, strengths, limitations and confidence. Show weighted total as sum of score × fractional weight.
+
+D. Company benchmarks. Compare the resume with at least 10 distinct employers’ current postings when accessible. Link each posting and show the role requirements, resume evidence, remaining gaps and eligibility. Report the date, geography and any coverage shortfall.
 
 E. Bullet audit. Quote and number every bullet exactly. For each give literal message, likely recruiter inference, stronger peer evidence, missing detail, edit direction, evidence-preserving rewrite and a focused follow-up. Across the page assess specificity, attribution, complexity, decisions, metrics, credibility, relevance, hierarchy, skim readability, distinctiveness and ATS text order. Mark each issue as qualification, communication or undocumented achievement. If supplied plain text, flag visual layout and parsing as unverified.
-
-F. Project selection. For each listed or proposed completed project discuss depth, target relevance, differentiation, impact, credibility, ownership, redundancy and space cost. Choose retain, reposition, condense or consider replacing. Name the strongest combination and explain the tradeoff. Describe the evidence an already-completed alternative would need.
 
 G. Prioritize edits by likely screening effect, role relevance, supporting evidence and effort. Explain which changes close the current-to-optimized gap and which limitations remain.
 
@@ -61,7 +60,7 @@ Within G, summarize up to three highest-priority edits actually made. Pair the o
 
 H. Peer database. One row per person: name, stage/date, education, experience and research, projects/skills, concrete achievement, company joined, position, illustrative tier or unresolved, source URLs. Tie individual claims to their sources. Do not infer hiring causality.
 
-I. Methodology. Report dates, search strategy, counts screened and verified, inclusion criteria, geographic and stage coverage, source mix, unknowns, survivorship and publication bias, confidence and limits.
+Record sample and source limitations beside the market comparison and peer database. Place A–D and H in the Market assessment tab, and E and priority edits in the Resume audit & fixes tab. Preserve the candidate’s voice. Use a strong action verb, owned work, a concrete method, and supported metrics and time impact where available.
 
 ### Interactive handoff using Version C
 Lead with one specific recommended edit and why it affects the target role. Highlight only the condition that changes the decision. If it fails, give the supported alternative. Name the decisive unknown and ask one concrete question about it. Put cosmetic edits last or omit them here. Use the same evidence as the report. Example: “Lead with the lab's decision to use the tool if someone actually used it. Approval alone supports ‘approved for use.’ What happened the first time the instructor prepared an assessment after approval?” Give the user a plain option to export now.
@@ -98,34 +97,46 @@ a{color:#1c5743;text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visib
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:29rem}caption{text-align:left;font-weight:700;padding:.2rem 0 .5rem}th,td{border-bottom:1px solid #dce3dc;text-align:left;vertical-align:top;padding:.65rem}thead{background:#ecf2ee}
 summary{cursor:pointer;font-weight:700;padding:.35rem 0}p:last-child{margin-bottom:0}
 @media print{body{max-width:none;padding:0;background:white}nav{display:none}header,section{border:0;padding:0}table{min-width:0}h2{break-after:avoid}}
+
+input[name=view]{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+label{display:inline-block;padding:.55rem .85rem;border:1px solid #3b5547;border-radius:.45rem;margin:0 .35rem .9rem 0;cursor:pointer}
+input:checked+label{background:#1c5743;color:#fff}
+input:focus-visible+label{outline:3px solid #1c5743;outline-offset:2px}
+.view{display:none}
+#market-tab:checked~#market,#audit-tab:checked~#audit{display:block}
+@media print{.view{display:block}label{display:none}}
 </style>
 </head>
 <body>
 <header><p class="eyebrow">Candidate report</p><h1>HireReady</h1><p><!-- REPORT_CONTEXT --></p></header>
-<nav aria-label="Report sections"><ul>
-<li><a href="#summary">Assessment</a></li><li><a href="#ats">ATS scan</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#scorecard">Scorecard</a></li><li><a href="#employers">Employer fit</a></li><li><a href="#bullets">Bullet audit</a></li><li><a href="#projects">Projects</a></li><li><a href="#edits">Priority edits</a></li><li><a href="#peers">Peer database</a></li><li><a href="#method">Methodology</a></li>
-</ul></nav>
+
 <main>
+<input type="radio" name="view" id="market-tab" aria-controls="market" checked>
+<label for="market-tab">Market assessment</label>
+<input type="radio" name="view" id="audit-tab" aria-controls="audit">
+<label for="audit-tab">Resume audit &amp; fixes</label>
+<div class="view" id="market">
 <section id="summary"><h2>A. Executive assessment</h2><!-- SUMMARY --></section>
-<section id="ats"><h2>ATS scan</h2><p><!-- ATS_METHOD --></p>
+<section id="ats"><h2>B. ATS scan</h2><p><!-- ATS_METHOD --></p>
 <div class="table-wrap" role="region" aria-label="ATS findings table" tabindex="0"><table>
 <caption>Screening and parsing checks</caption><thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Evidence</th><th scope="col">Recommended fix</th></tr></thead>
 <tbody><!-- ATS_ROWS --></tbody></table></div>
-<p><!-- DEMAND_SAMPLE_SCOPE_DATE_AND_SOURCES --></p>
-<div class="table-wrap" role="region" aria-label="Job posting demand" tabindex="0"><table>
-<caption>Requirements in the reviewed postings</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Frequency by requirement type</th><th scope="col">Posting sources</th><th scope="col">Resume match and evidence</th></tr></thead>
-<tbody><!-- DEMAND_ROWS --></tbody></table></div></section>
-<section id="benchmark"><h2>B. Benchmark matrix</h2><!-- BENCHMARK --></section>
-<section id="scorecard"><h2>C. Scorecard</h2><!-- SCORECARD --></section>
-<section id="employers"><h2>D. Employer fit</h2><!-- EMPLOYERS --></section>
+</section>
+<section id="benchmark"><h2>C. Market benchmark matrix</h2><!-- BENCHMARK --></section>
+<section id="scorecard"><h2>Weighted candidate scorecard</h2><!-- SCORECARD --></section>
+<section id="employers"><h2>D. Company benchmarks from current postings</h2><!-- EMPLOYERS --></section>
+<section id="peers"><h2>H. Peer database</h2><details><summary>Browse verified peers</summary><!-- PEERS --></details></section>
+</div>
+<div class="view" id="audit">
 <section id="bullets"><h2>E. Bullet audit</h2><details><summary>Review each bullet</summary><!-- BULLETS --></details></section>
-<section id="projects"><h2>F. Project selection</h2><!-- PROJECTS --></section>
+
 <section id="edits"><h2>G. Priority edits</h2><!-- EDITS -->
 <div class="table-wrap" role="region" aria-label="Top edits made" tabindex="0"><table>
 <caption>Top edits made to the draft</caption><thead><tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">What this makes clearer and why</th></tr></thead>
 <tbody><!-- TOP_EDIT_ROWS --></tbody></table></div></section>
-<section id="peers"><h2>H. Peer database</h2><details><summary>Browse verified peers</summary><!-- PEERS --></details></section>
-<section id="method"><h2>I. Methodology</h2><details><summary>Read the research methodology and limitations</summary><!-- METHOD --></details></section>
+
+
+</div>
 </main>
 </body>
 </html>
