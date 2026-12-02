@@ -39,18 +39,26 @@ Gemini CLI also supports direct installation from GitHub with `gemini skills ins
 
 ## What happens
 
-1. The assistant records what a recruiter sees in the original resume.
-2. It checks what can be extracted in reading order and flags parsing or
-   role-match issues. A job posting is optional; supplying one helps ground a
-   posting-specific comparison. No resume is sent to a third-party scanner.
-3. It researches verified peers, audits every bullet, and asks targeted
-   questions about existing experience. With fewer than 50 verified peers, it
-   withholds percentiles. The public sample never establishes population cutoffs.
-4. It delivers a downloadable HTML report with ATS findings, market comparisons,
-   the bullet audit and sources. Open it in your browser; it needs no hosting
-   or network assets. The ATS findings are not an employer's actual ATS score.
-5. Say “export now” at any point to receive a separately editable Word resume
-   using confirmed details. The workflow rechecks the exported text order.
+HireReady captures a recruiter’s first read of your original resume, then
+delivers a downloadable HTML report with two tabs.
+
+- **Market assessment** opens with the estimated percentile and its uncertainty
+  when the evidence supports one, then covers strengths, limitations and how well
+  the resume presents your experience. It includes a local ATS parsing check,
+  a peer benchmark matrix, a weighted scorecard and the reference candidates.
+  The company benchmark compares your resume with current postings from at least
+  10 distinct employers when enough listings are accessible. An optional target
+  posting can guide the comparison.
+- **Resume audit & fixes** takes you through each bullet with the original text,
+  a judgment, a proposed rewrite and any detail to confirm. Rewrites preserve
+  your voice and make ownership, metrics and time impact clear where supported.
+
+HireReady withholds percentiles when fewer than 50 peers can be verified.
+Public profiles provide context for estimates. The HTML opens locally in your
+browser, and resume parsing happens locally without a third-party ATS service.
+
+Say “export now” at any point to receive an editable Word resume using
+confirmed details. HireReady rechecks the exported text order.
 
 For a quick edit, ask “Use `$benchmark-resume` to refine this bullet for [role]”
 and paste the bullet. A focused edit does not require market research.
