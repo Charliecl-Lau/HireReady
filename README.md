@@ -7,7 +7,14 @@ HireReady compares your resume with peers at your career stage, then helps you t
 Open Codex, Claude Code, Gemini CLI, or Grok Build. Attach your PDF or Word resume, or give the agent its file path. Paste this into the chat:
 
 ```text
-Install HireReady from https://github.com/Charliecl-Lau/HireReady for this agent.
+Install HireReady for this agent. Choose your command and run it for me.
+
+Codex: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent codex --global --yes
+Claude Code: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent claude-code --global --yes
+Gemini CLI: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent gemini-cli --global --yes
+
+For Grok Build, or if npx is unavailable, follow the manual installation instructions at https://github.com/Charliecl-Lau/HireReady#manual-installation.
+
 Use it to benchmark my resume against peers at my career stage.
 Give me the HTML report with the market assessment and bullet-by-bullet audit.
 Pause there so I can read it before we revise my resume.
