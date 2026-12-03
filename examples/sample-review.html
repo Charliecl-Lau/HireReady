@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireReady | Sample review</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1c2523;background:#f4f6f3;line-height:1.55}
+*{box-sizing:border-box}body{max-width:74rem;margin:auto;padding:clamp(.75rem,3vw,2.5rem)}
+header,section,nav{background:#fff;border:1px solid #dce3dc;border-radius:.75rem;padding:clamp(.85rem,2.5vw,1.5rem);margin:0 0 1rem}
+h1,h2,h3{line-height:1.2;margin-top:0}h1{font-size:clamp(1.9rem,5vw,3.2rem);margin-bottom:.5rem}h2{font-size:1.3rem}
+.eyebrow{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#3b5547}
+nav ul{display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;list-style:none;padding:0;margin:0}
+a{color:#1c5743;text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #1c5743;outline-offset:3px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:29rem}caption{text-align:left;font-weight:700;padding:.2rem 0 .5rem}th,td{border-bottom:1px solid #dce3dc;text-align:left;vertical-align:top;padding:.65rem}thead{background:#ecf2ee}
+summary{cursor:pointer;font-weight:700;padding:.35rem 0}p:last-child{margin-bottom:0}
+@media print{body{max-width:none;padding:0;background:white}nav{display:none}header,section{border:0;padding:0}table{min-width:0}h2{break-after:avoid}}
+
+input[name=view]{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+label{display:inline-block;padding:.55rem .85rem;border:1px solid #3b5547;border-radius:.45rem;margin:0 .35rem .9rem 0;cursor:pointer}
+input:checked+label{background:#1c5743;color:#fff}
+input:focus-visible+label{outline:3px solid #1c5743;outline-offset:2px}
+.view{display:none}
+#market-tab:checked~#market,#audit-tab:checked~#audit{display:block}
+@media print{.view{display:block}label{display:none}}
+</style>
+</head>
+<body>
+<header><p class="eyebrow">Fictional sample report</p><h1>HireReady</h1><p>Junior data analyst application</p></header>
+
+<main>
+<input type="radio" name="view" id="market-tab" aria-controls="market" checked>
+<label for="market-tab">Market assessment</label>
+<input type="radio" name="view" id="audit-tab" aria-controls="audit">
+<label for="audit-tab">Resume audit &amp; fixes</label>
+<div class="view" id="market">
+<section><h2>First read</h2>
+<blockquote>Helped improve weekly reporting.</blockquote>
+<p>The bullet shows experience with recurring reports. A reviewer still has to guess who built the solution and whether it saved anyone time.</p></section>
+<section><h2>Evidence for the role</h2><p>For a junior analyst role that calls for automating recurring tasks, naming the tool and the manual step it replaced would make this experience easier to assess.</p>
+<p>This fictional example uses one bullet. A market percentile would require a verified peer sample.</p></section>
+</div>
+<div class="view" id="audit">
+<section><h2>Weekly reporting</h2><h3>Original bullet</h3><p>Helped improve weekly reporting.</p>
+<h3>HireReady asks</h3><p>What did you personally change, and how did it affect the person preparing the report?</p><h3>Candidate answers</h3><p>I wrote a Python script that merged four CSVs. Our coordinator went from spending two hours each Friday to about 15 minutes.</p>
+<h3>Suggested rewrite</h3><p>Wrote a Python script to merge four CSVs, cutting weekly report preparation from two hours to about 15 minutes.</p></section>
+</div>
+</main>
+</body>
+</html>
