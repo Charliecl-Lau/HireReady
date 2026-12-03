@@ -66,6 +66,16 @@ and paste the bullet. A focused edit does not require market research.
 
 [Full skill instructions](skills/benchmark-resume/SKILL.md)
 
+## Installation instructions for agents
+
+When asked to install HireReady from this repository, use the Skills CLI for Codex, Claude Code, or Gemini CLI. Replace `AGENT_ID` with `codex`, `claude-code`, or `gemini-cli` for the current agent.
+
+```sh
+npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent AGENT_ID --global --yes
+```
+
+After installation, continue with the resume request in the same chat. For Grok Build, or if the CLI is unavailable, use the manual instructions below. The Skills CLI reports aggregate installs to [skills.sh](https://skills.sh/docs/faq) when telemetry is enabled.
+
 ## Manual installation
 
 From a downloaded or cloned copy of HireReady, run the command for your agent. The Python 3 installer copies the skill and report template into your personal skills folder. It reports an existing installation before writing.
