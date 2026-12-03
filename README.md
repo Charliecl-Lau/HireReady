@@ -35,19 +35,6 @@ and your suggested rewrite so I can confirm or correct it before we move on.
 
 When you’re ready, type **export now** to get an editable Word resume using the details you’ve confirmed. You can export partway through the questions.
 
-## See a sample review
-
-[![Fictional market assessment showing why a weekly reporting bullet leaves ownership and impact unclear.](examples/market-assessment.png)](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/examples/sample-review.html)
-
-[Download the sample report](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/examples/sample-review.html) and open it in your browser to explore both tabs.
-
-| | Example from the revision chat |
-| --- | --- |
-| **Original bullet** | Helped improve weekly reporting. |
-| **HireReady asks** | What did you personally change, and how did it affect the person preparing the report? |
-| **Candidate answers** | I wrote a Python script that merged four CSVs. Our coordinator went from spending two hours each Friday to about 15 minutes. |
-| **Suggested rewrite** | Wrote a Python script to merge four CSVs, cutting weekly report preparation from two hours to about 15 minutes. |
-
 ## Inside the benchmark report
 
 HireReady captures a recruiter’s first read of your original resume, then
