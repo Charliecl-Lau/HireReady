@@ -2,7 +2,7 @@ interface:
   display_name: HireReady
   short_description: Scan for ATS issues and benchmark against verified peers.
   default_prompt: |
-    Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and help me improve it.
+    Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and deliver the bullet-audit report. Pause after the report.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

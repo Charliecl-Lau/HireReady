@@ -22,18 +22,17 @@ Pause there so I can read it before we revise my resume.
 
 If you have a particular job in mind, include the posting with your resume.
 
-## Phase 2 — Revise your resume through questions
+## Phase 2 — Evidence interview
 
-After reading the report, paste this into the same chat:
+After reading the audit, ask:
 
-```text
-Use the audit to help me revise my resume. Start with the bullet where more
-detail would make the biggest difference. Ask me one question at a time about
-what I did and what changed. After each answer, show me the original bullet
-and your suggested rewrite so I can confirm or correct it before we move on.
-```
+> Start with the bullet where one more fact would make the biggest difference. Ask me one question at a time about my responsibility, decisions and results. Keep the confirmed details for the rewrite.
 
-When you’re ready, type **export now** to get an editable Word resume using the details you’ve confirmed. You can export partway through the questions.
+## Phase 3 — Rewrite and export
+
+> Rewrite my resume using the audit and the facts I confirmed. Export the editable Word file.
+
+You can request a rewrite or export at any point, including during the interview.
 
 ## Inside the benchmark report
 
@@ -51,14 +50,14 @@ delivers a downloadable HTML report with two tabs.
   a judgment, a proposed rewrite and any detail to confirm. Rewrites preserve
   your voice and make ownership, metrics and time impact clear where supported.
 
-HireReady withholds percentiles when fewer than 50 peers can be verified.
+A completed benchmark requires at least 50 distinct, verified candidates. The search starts with similar schools, career paths and interests, then broadens to recent graduates, career-stage peers and same-school, same-program references as needed.
 Public profiles provide context for estimates. The HTML opens locally in your
 browser, and resume parsing happens locally without a third-party ATS service.
 
 For a quick edit, ask “Use `$benchmark-resume` to refine this bullet for [role]”
 and paste the bullet. A focused edit does not require market research.
 
-[Full skill instructions](skills/benchmark-resume/SKILL.md)
+[Benchmark and bullet-audit prompt](skills/benchmark-resume/benchmark.md) · [Evidence interview prompt](skills/benchmark-resume/interview.md) · [Resume revision prompt](skills/benchmark-resume/revision.md)
 
 ## Installation instructions for agents
 
@@ -88,11 +87,13 @@ Gemini CLI also supports direct installation from GitHub with `gemini skills ins
 | Website | Set up HireReady |
 | --- | --- |
 | [Claude](https://claude.ai/) | Download the [Claude skill ZIP](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.zip). With code execution enabled, open the skills manager, choose **Upload a skill**, select the ZIP and enable it. [Claude setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
-| [Gemini](https://gemini.google.com/) | Create a Gem named **HireReady**. Download the [workflow file](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt) and add it under **Knowledge**. For instructions, enter “Follow the HireReady workflow in your knowledge file when reviewing the resume attached in chat.” Save and open the Gem. [Gem setup guide](https://support.google.com/gemini/answer/15146780) |
-| [Grok](https://grok.com/) | Download the [workflow file](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt). Attach it alongside your resume in a Grok chat. Include the workflow file again when starting a fresh chat. [Grok file uploads](https://docs.x.ai/grok/faq) |
+| [Gemini](https://gemini.google.com/) | Create a Gem named **HireReady**. Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt) and add it under **Knowledge**. For instructions, enter “Follow the benchmark prompt for reviews. Use the interview prompt to gather evidence and the revision prompt to draft or export.” Save and open the Gem. [Gem setup guide](https://support.google.com/gemini/answer/15146780) |
+| [Grok](https://grok.com/) | Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt). Attach it alongside your resume in a Grok chat. Include the workflow file again when starting a fresh chat. [Grok file uploads](https://docs.x.ai/grok/faq) |
+
+For Gemini, also add the [interview prompt](web/HireReady-interview.txt) and [revision prompt](web/HireReady-revision.txt) under Knowledge. For Grok, attach the prompt for the current phase. In a fresh chat, supply the original resume, available audit and confirmed interview notes. The Claude ZIP includes all three prompts.
 
 Attach your resume in the conversation and send:
 
-> Use HireReady to compare my resume with peers at my career stage and help me improve it.
+> Use HireReady to compare my resume with peers at my career stage and deliver the bullet-audit report. Pause after the report.
 
 Browsing and file export depend on the tools available in the conversation. To refresh your website setup after a skill update, download the current file and replace the previous copy.
