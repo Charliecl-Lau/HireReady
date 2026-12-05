@@ -4,16 +4,18 @@ HireReady compares your resume with peers at your career stage, then helps you t
 
 ## Phase 1 — Report
 
-Open Codex, Claude Code, Gemini CLI, or Grok Build. Attach your PDF or Word resume, or give the agent its file path. Paste this into the chat:
+Open Codex, Claude Code, Gemini CLI, Grok Build, or Muse Code. For the Muse personal assistant from Meta, use the [Muse chat setup prompt](#muse-chat-setup). Attach your PDF or Word resume, or give the agent its file path. Paste this into the chat:
 
 ```text
-Install HireReady for this agent. Choose your command and run it for me.
+Install HireReady for this agent. Follow the instructions for the agent you are running in.
 
 Codex: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent codex --global --yes
 Claude Code: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent claude-code --global --yes
 Gemini CLI: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent gemini-cli --global --yes
 
-For Grok Build, or if npx is unavailable, follow the manual installation instructions at https://github.com/Charliecl-Lau/HireReady#manual-installation.
+Muse Code: Download https://github.com/Charliecl-Lau/HireReady and copy the complete skills/benchmark-resume folder into ~/.agents/skills/. If a copy already exists, keep it. Confirm that muse skills list shows benchmark-resume.
+
+For Grok Build, or if npx is unavailable for a Skills CLI command, follow the manual installation instructions at https://github.com/Charliecl-Lau/HireReady#manual-installation.
 
 Use it to benchmark my resume against peers at my career stage.
 Give me the HTML report with the market assessment and bullet-by-bullet audit.
@@ -88,9 +90,21 @@ From a downloaded or cloned copy of HireReady, run the command for your agent. T
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python install.py claude` | Run `/benchmark-resume` with your resume file path. |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `python install.py gemini` | Run `/skills reload`, then ask Gemini to use benchmark-resume on your resume file. |
 | [Grok Build](https://docs.x.ai/build/features/skills-plugins-marketplaces) | `python install.py grok` | Start a session and run `/benchmark-resume` with your resume file path. |
+| [Muse Code](https://meta-models.github.io/muse-code-sdk/next/guides/extend/skills/) | Copy `skills/benchmark-resume` into `~/.agents/skills/`. | Run `muse skills list` to verify installation, then ask Muse Code to use benchmark-resume with your resume. |
 | Codex | Copy `skills/benchmark-resume` into `~/.agents/skills/`. | Start a session and invoke `$benchmark-resume`. |
 
 Gemini CLI also supports direct installation from GitHub with `gemini skills install https://github.com/Charliecl-Lau/HireReady.git --path skills/benchmark-resume`.
+
+## Muse chat setup
+
+Attach your resume in [Muse](https://muse.ai/) and paste this prompt:
+
+```text
+Set up HireReady for this chat. Open and read the benchmark workflow at
+https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady.txt
+and follow it with my attached resume. If you cannot read the workflow, ask me
+to attach HireReady.txt. Give me the HTML report and pause for my review.
+```
 
 ## Use on the web
 
