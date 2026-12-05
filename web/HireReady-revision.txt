@@ -1,4 +1,4 @@
-# Phase 3 — Revise the resume
+# Phase 2 — Audit and rewrite (Word export)
 
 ## Context
 

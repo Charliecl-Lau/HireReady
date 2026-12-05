@@ -2,7 +2,7 @@
 
 HireReady compares your resume with peers at your career stage, then helps you turn the review into an editable Word resume.
 
-## Phase 1 — Install HireReady and benchmark your resume
+## Phase 1 — Report
 
 Open Codex, Claude Code, Gemini CLI, or Grok Build. Attach your PDF or Word resume, or give the agent its file path. Paste this into the chat:
 
@@ -22,23 +22,25 @@ Pause there so I can read it before we revise my resume.
 
 If you have a particular job in mind, include the posting with your resume.
 
-## Phase 2 — Evidence interview
+## Phase 2 — Audit and rewrite
 
 After reading the audit, ask:
 
 > Start with the bullet where one more fact would make the biggest difference. Ask me one question at a time about my responsibility, decisions and results. Keep the confirmed details for the rewrite.
 
-## Phase 3 — Rewrite and export
+When you’re ready for the rewrite, ask:
 
 > Rewrite my resume using the audit and the facts I confirmed. Export the editable Word file.
 
 You can request a rewrite or export at any point, including during the interview.
 
-## Hand off to Dot
+## Phase 3 — Dot auto apply
 
 After the report or a later revision, return to the same HireReady chat and ask:
 
 > Prepare this for my Dot
+
+You can also say **Start Phase 3**. Open the application profile prefilled from your resume, review the details, fill in any remaining questions you choose, and select **Save an editable copy**. Everything you enter stays local. You can share the saved profile separately with Dot if you choose.
 
 Download `HireReady-Dot.zip` and attach it in Dot with the message “Open the attached ZIP and follow Start with Dot.txt.” The ZIP contains your latest accepted resume (or the original), the HTML report and any local assets, an application brief with your confirmed facts and corrections, and the starter prompt. Dot finds open roles, tailors a separate resume for the jobs you select, and autofills supported employer forms for your review. The prompt stops before submission.
 
@@ -98,7 +100,7 @@ Gemini CLI also supports direct installation from GitHub with `gemini skills ins
 | [Gemini](https://gemini.google.com/) | Create a Gem named **HireReady**. Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt) and add it under **Knowledge**. For instructions, enter “Follow the benchmark prompt for reviews. Use the interview prompt to gather evidence and the revision prompt to draft or export.” Save and open the Gem. [Gem setup guide](https://support.google.com/gemini/answer/15146780) |
 | [Grok](https://grok.com/) | Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt). Attach it alongside your resume in a Grok chat. Include the workflow file again when starting a fresh chat. [Grok file uploads](https://docs.x.ai/grok/faq) |
 
-For Gemini, also add the [interview prompt](web/HireReady-interview.txt) and [revision prompt](web/HireReady-revision.txt) under Knowledge. For a Dot handoff, also add the [handoff prompt](web/HireReady-dot.txt) to your Gem and ask it to follow that prompt when you say “Prepare this for my Dot”. For Grok, attach the prompt for the current phase. In a fresh chat, supply the original resume, available audit and confirmed interview notes. The Claude ZIP includes the benchmark, interview, revision and handoff prompts.
+For Gemini, also add the [interview prompt](web/HireReady-interview.txt) and [revision prompt](web/HireReady-revision.txt) under Knowledge. For a Dot handoff, also add the [handoff prompt](web/HireReady-dot.txt) to your Gem and ask it to follow that prompt when you say “Start Phase 3” or “Prepare this for my Dot”. For Grok, attach the prompt for the current phase. In a fresh chat, supply the original resume, available audit and confirmed interview notes. The Claude ZIP includes the benchmark, interview, revision and handoff prompts.
 
 Attach your resume in the conversation and send:
 

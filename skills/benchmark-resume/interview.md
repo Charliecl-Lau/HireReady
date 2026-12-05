@@ -1,4 +1,4 @@
-# Phase 2 — Evidence interview
+# Phase 2 — Audit and rewrite (evidence interview)
 
 ## Context
 

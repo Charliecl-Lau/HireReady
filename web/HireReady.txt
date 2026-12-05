@@ -1,4 +1,4 @@
-# Phase 1 — Market benchmark and bullet-audit report
+# Phase 1 — Report
 
 ## Role
 Act as a technical recruiter, hiring manager and talent researcher. Establish the relevant role, seniority, location and employer market from the resume. Prioritize explicit targets. Ask for the complete resume when the requested deliverable requires it. Target roles, geography, employers and an inventory of completed projects are optional. Make inferred targets visible.
@@ -65,7 +65,7 @@ H. Peer database. One row per person: name, matching group and rationale, stage/
 
 Record sample and source limitations beside the market comparison and peer database. Place A–D and H in the Market assessment tab, and E and priority edits in the Resume audit & fixes tab. Preserve the candidate’s voice. Use a strong action verb, owned work, a concrete method, and supported metrics and time impact where available.
 
-Deliver the report with the highest-priority recommendation and its open question, if any. Close the chat handoff with an invitation tied to that specific finding. Tell the candidate they can reply **Start Phase 2** for a one-question-at-a-time interview about that bullet before the Word rewrite. Keep the invitation visible below both report tabs. Wait for the candidate to opt in before asking the first interview question.
+Deliver the report with the highest-priority recommendation and its open question, if any. Close the chat handoff with an invitation tied to that specific finding. Tell the candidate they can reply **Start Phase 2** to audit that bullet one question at a time and rewrite the resume. Keep the invitation visible below both report tabs. Wait for the candidate to opt in before asking the first interview question.
 
 ## HTML report template
 
@@ -128,7 +128,7 @@ input:focus-visible+label{outline:3px solid #1c5743;outline-offset:2px}
 </div>
 <section><h2>Ready to revise your resume?</h2>
 <p>Reply <strong>Start Phase 2</strong> in your HireReady chat. I’ll start with the bullet where one more detail could make the biggest difference and ask one question at a time. Your answers will guide the Word rewrite.</p>
-<p>To take this review into your job search, reply <strong>Prepare this for my Dot</strong> in the same chat.</p></section>
+<p>To take this review into your job search, reply <strong>Start Phase 3</strong> for Dot auto apply in the same chat.</p></section>
 </main>
 </body>
 </html>
