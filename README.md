@@ -34,6 +34,14 @@ After reading the audit, ask:
 
 You can request a rewrite or export at any point, including during the interview.
 
+## Hand off to Dot
+
+After the report or a later revision, return to the same HireReady chat and ask:
+
+> Prepare this for my Dot
+
+Download `HireReady-Dot.zip` and attach it in Dot with the message “Open the attached ZIP and follow Start with Dot.txt.” The ZIP contains your latest accepted resume (or the original), the HTML report and any local assets, an application brief with your confirmed facts and corrections, and the starter prompt. Dot finds open roles, tailors a separate resume for the jobs you select, and autofills supported employer forms for your review. The prompt stops before submission.
+
 ## Inside the benchmark report
 
 HireReady captures a recruiter’s first read of your original resume, then
@@ -50,7 +58,7 @@ delivers a downloadable HTML report with two tabs.
   a judgment, a proposed rewrite and any detail to confirm. Rewrites preserve
   your voice and make ownership, metrics and time impact clear where supported.
 
-A completed benchmark requires at least 50 distinct, verified candidates. The search starts with similar schools, career paths and interests, then broadens to recent graduates, career-stage peers and same-school, same-program references as needed.
+A completed benchmark requires exactly 50 distinct, verified candidates. The search starts with similar schools, career paths and interests, then broadens to recent graduates, career-stage peers and same-school, same-program references as needed.
 Public profiles provide context for estimates. The HTML opens locally in your
 browser, and resume parsing happens locally without a third-party ATS service.
 
@@ -90,7 +98,7 @@ Gemini CLI also supports direct installation from GitHub with `gemini skills ins
 | [Gemini](https://gemini.google.com/) | Create a Gem named **HireReady**. Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt) and add it under **Knowledge**. For instructions, enter “Follow the benchmark prompt for reviews. Use the interview prompt to gather evidence and the revision prompt to draft or export.” Save and open the Gem. [Gem setup guide](https://support.google.com/gemini/answer/15146780) |
 | [Grok](https://grok.com/) | Download the [benchmark prompt](https://github.com/Charliecl-Lau/HireReady/raw/refs/heads/main/web/HireReady.txt). Attach it alongside your resume in a Grok chat. Include the workflow file again when starting a fresh chat. [Grok file uploads](https://docs.x.ai/grok/faq) |
 
-For Gemini, also add the [interview prompt](web/HireReady-interview.txt) and [revision prompt](web/HireReady-revision.txt) under Knowledge. For Grok, attach the prompt for the current phase. In a fresh chat, supply the original resume, available audit and confirmed interview notes. The Claude ZIP includes all three prompts.
+For Gemini, also add the [interview prompt](web/HireReady-interview.txt) and [revision prompt](web/HireReady-revision.txt) under Knowledge. For a Dot handoff, also add the [handoff prompt](web/HireReady-dot.txt) to your Gem and ask it to follow that prompt when you say “Prepare this for my Dot”. For Grok, attach the prompt for the current phase. In a fresh chat, supply the original resume, available audit and confirmed interview notes. The Claude ZIP includes the benchmark, interview, revision and handoff prompts.
 
 Attach your resume in the conversation and send:
 

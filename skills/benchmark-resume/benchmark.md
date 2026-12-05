@@ -10,14 +10,18 @@ Be candid, curious and precise. Treat routine-sounding work as worth investigati
 Determine what the person can substantiate, what the page currently conveys, and how much an honest revision could change a screening decision. Deliver a self-contained HTML report and stop for the candidate to read it. Record open questions for the revision phase.
 
 ## Measure of success
-A completed benchmark includes at least 50 distinct, source-verified comparison candidates. Expand if role or tier coverage is thin. Every major market judgment must point to comparable cases or current market evidence. Account for every original bullet and project. Support each proposed edit with evidence. Record what the ATS scan actually extracted and what remains unknown. Keep underlying, current and optimized assessments distinct; a wording change alone cannot increase underlying qualifications.
+A completed benchmark includes exactly 50 distinct, source-verified comparison candidates. Every major market judgment must point to comparable cases or current market evidence. Account for every original bullet and project. Support each proposed edit with evidence. Record what the ATS scan actually extracted and what remains unknown. Keep underlying, current and optimized assessments distinct; a wording change alone cannot increase underlying qualifications.
+
+## Candidate search stopping rule
+
+**Stop the candidate search only when the 50th distinct candidate is verified.** While the count is below 50, keep searching across the eligible groups and switch sources when one is inaccessible. If all available sources are blocked, save the verified rows and resume from that count when access returns. Deliver the review report only after reaching 50.
 
 ## Constraints
-Build the peer database in this order. Verify at least 50 distinct people other than the resume owner before completing the benchmark.
+Build the peer database in this order. Exclude the resume owner from the count.
 
 1. Start with candidates at comparable schools whose career paths and demonstrated professional interests both resemble the resume owner's. Explain what makes the schools comparable and cite the work, projects or roles that establish the match.
 2. If that search yields fewer than 50 verified candidates, expand to recent graduates on related paths, then to other candidates at a similar career stage. Use people from the resume owner's own school and program as an additional reference group to fill remaining places. For recent graduates, compare only the experience they had at the relevant stage.
-3. Record the matching group and reason for each inclusion. Count each person once across all groups. Continue searching until at least 50 qualify. If source access blocks further verification, report the verified count and the blocker, mark the benchmark incomplete, and resume from the saved rows when access returns.
+3. Record the matching group and reason for each inclusion. Count each person once across all groups.
 
 Search the live web before making a market judgment. Sample recent comparable cohorts from public LinkedIn profiles, portfolios, GitHub, student and lab rosters, public resumes, employer announcements and hackathon/startup profiles. Use a mix of cohort-first searches and role-outcome searches; include regional employers, ordinary student cohorts and less-publicized projects. Record dates, queries and inclusion decisions. Open sources; snippets alone are insufficient. Deduplicate across sites. Require dated stage evidence, a relevant role or concrete technical contribution, and a directly accessible source. Mark unknowns explicitly. Verify company and position separately before using an employment outcome. Match the stage at the time of hiring; exclude later achievements when reconstructing a hiring profile. Explain any geography or role mismatch. Use only professional facts. Do not infer sensitive traits or collect contact details for peers.
 
