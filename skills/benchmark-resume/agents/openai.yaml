@@ -2,7 +2,9 @@ interface:
   display_name: HireReady
   short_description: Scan for ATS issues and benchmark against verified peers.
   default_prompt: |
-    Install HireReady from the GitHub repo Charliecl-Lau/HireReady. Compare my attached resume with peers at my career stage and deliver the bullet-audit report. Pause after the report.
+    Use HireReady (benchmark-resume) to compare my resume with peers at my career stage.
+    Give me an HTML report with a market assessment and a bullet-by-bullet audit.
+    Pause so I can review the report before we revise my resume.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

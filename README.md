@@ -1,28 +1,57 @@
 # HireReady
 
-HireReady compares your resume with peers at your career stage, then helps you turn the review into an editable Word resume.
+HireReady compares your resume with peers at your career stage, reviews each bullet, and helps you turn the feedback into an editable Word resume.
+
+[Try in chat](#try-in-chat) · [Install the skill](#install-hireready) · [Review a resume](#phase-1--report) · [Rewrite](#phase-2--audit-and-rewrite) · [Prepare for Dot](#phase-3--dot-auto-apply) · [For agents](#for-agents)
+
+<a id="muse-chat-setup"></a>
+
+## Try in chat
+
+Open [ChatGPT](https://chatgpt.com/) and attach your PDF or Word resume. Paste this request for a one-time review.
+
+```text
+Read the HireReady workflow at
+https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady.txt
+and use it to review my attached resume. If you cannot open the link, ask me
+to attach HireReady.txt. Give me the HTML report and pause for my review.
+```
+
+If the chat cannot open the link, [download HireReady.txt](https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady.txt) and attach it. For saved setups, see [Claude, Gemini, and Grok](#use-on-the-web).
+
+## Install HireReady
+
+Choose [Codex](#codex), [Claude Code](#claude-code), or [Gemini CLI](#gemini-cli). For Grok Build, Muse Code, or setup without `npx`, use [manual installation](#manual-installation).
+
+Open a terminal with [Node.js and npm](https://nodejs.org/en/download) installed. Run **one** command for your agent. The [Vercel Skills CLI](https://github.com/vercel-labs/skills) installs the `benchmark-resume` skill. The `--global` flag makes it available across projects for your user account. Review any prompts before confirming. With telemetry enabled, the CLI reports aggregate installs to [skills.sh](https://skills.sh/docs/faq).
+
+### Codex
+
+```sh
+npx skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent codex --global
+```
+
+### Claude Code
+
+```sh
+npx skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent claude-code --global
+```
+
+### Gemini CLI
+
+```sh
+npx skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent gemini-cli --global
+```
 
 ## Phase 1 — Report
 
-Open Codex, Claude Code, Gemini CLI, Grok Build, or Muse Code. For the Muse personal assistant from Meta, use the [Muse chat setup prompt](#muse-chat-setup). Attach your PDF or Word resume, or give the agent its file path. Paste this into the chat:
+Start a new chat in your agent. Attach your PDF or Word resume or provide its file path. Include a job posting if you have a target role. Paste this into the chat:
 
 ```text
-Install HireReady for this agent. Follow the instructions for the agent you are running in.
-
-Codex: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent codex --global --yes
-Claude Code: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent claude-code --global --yes
-Gemini CLI: npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent gemini-cli --global --yes
-
-Muse Code: Download https://github.com/Charliecl-Lau/HireReady and copy the complete skills/benchmark-resume folder into ~/.agents/skills/. If a copy already exists, keep it. Confirm that muse skills list shows benchmark-resume.
-
-For Grok Build, or if npx is unavailable for a Skills CLI command, follow the manual installation instructions at https://github.com/Charliecl-Lau/HireReady#manual-installation.
-
-Use it to benchmark my resume against peers at my career stage.
-Give me the HTML report with the market assessment and bullet-by-bullet audit.
-Pause there so I can read it before we revise my resume.
+Use HireReady (benchmark-resume) to compare my resume with peers at my career stage.
+Give me an HTML report with a market assessment and a bullet-by-bullet audit.
+Pause so I can review the report before we revise my resume.
 ```
-
-If you have a particular job in mind, include the posting with your resume.
 
 ## Phase 2 — Audit and rewrite
 
@@ -69,21 +98,22 @@ browser, and resume parsing happens locally without a third-party ATS service.
 For a quick edit, ask “Use `$benchmark-resume` to refine this bullet for [role]”
 and paste the bullet. A focused edit does not require market research.
 
-[Benchmark and bullet-audit prompt](skills/benchmark-resume/benchmark.md) · [Evidence interview prompt](skills/benchmark-resume/interview.md) · [Resume revision prompt](skills/benchmark-resume/revision.md)
+## For agents
 
-## Installation instructions for agents
+Start with the [skill instructions](skills/benchmark-resume/SKILL.md). Follow the workflow the user requested. If you can only open web links, use the plain-text version in the same row.
 
-When asked to install HireReady from this repository, use the Skills CLI for Codex, Claude Code, or Gemini CLI. Replace `AGENT_ID` with `codex`, `claude-code`, or `gemini-cli` for the current agent.
+| User request | Skill workflow | Plain text |
+| --- | --- | --- |
+| Compare my resume and return an HTML report | [Benchmark and audit](skills/benchmark-resume/benchmark.md) | [HireReady.txt](https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady.txt) |
+| Help me find evidence for a bullet | [Interview](skills/benchmark-resume/interview.md) | [HireReady-interview.txt](https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady-interview.txt) |
+| Rewrite my resume or export a Word file | [Revision](skills/benchmark-resume/revision.md) | [HireReady-revision.txt](https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady-revision.txt) |
+| Prepare my application package for Dot | [Dot handoff](skills/benchmark-resume/dot.md) | [HireReady-dot.txt](https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady-dot.txt) |
 
-```sh
-npx --yes skills add Charliecl-Lau/HireReady --skill benchmark-resume --agent AGENT_ID --global --yes
-```
-
-After installation, continue with the resume request in the same chat. For Grok Build, or if the CLI is unavailable, use the manual instructions below. The Skills CLI reports aggregate installs to [skills.sh](https://skills.sh/docs/faq) when telemetry is enabled.
+Pause after the report. A direct rewrite request can skip the interview. Prepare the Dot package only when asked. Run installation commands only if the user explicitly requests installation.
 
 ## Manual installation
 
-From a downloaded or cloned copy of HireReady, run the command for your agent. The Python 3 installer copies the skill and report template into your personal skills folder. It reports an existing installation before writing.
+Download and extract the [HireReady ZIP](https://github.com/Charliecl-Lau/HireReady/archive/refs/heads/main.zip). Open a terminal in the folder containing `install.py` for the Python 3 commands, or copy the full skill folder as shown below.
 
 | Agent | Install | Start a review |
 | --- | --- | --- |
@@ -94,17 +124,6 @@ From a downloaded or cloned copy of HireReady, run the command for your agent. T
 | Codex | Copy `skills/benchmark-resume` into `~/.agents/skills/`. | Start a session and invoke `$benchmark-resume`. |
 
 Gemini CLI also supports direct installation from GitHub with `gemini skills install https://github.com/Charliecl-Lau/HireReady.git --path skills/benchmark-resume`.
-
-## Muse chat setup
-
-Attach your resume in [Muse](https://muse.ai/) and paste this prompt:
-
-```text
-Set up HireReady for this chat. Open and read the benchmark workflow at
-https://raw.githubusercontent.com/Charliecl-Lau/HireReady/main/web/HireReady.txt
-and follow it with my attached resume. If you cannot read the workflow, ask me
-to attach HireReady.txt. Give me the HTML report and pause for my review.
-```
 
 ## Use on the web
 
