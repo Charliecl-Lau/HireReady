@@ -1,8 +1,8 @@
-# Phase 2 — Audit and rewrite (evidence interview)
+# Phase 2 — Resume Rewrite (evidence interview)
 
 ## Context
 
-Start from the original resume, the target role and the Phase 1 audit if available. For a focused edit, use the supplied bullet. Reuse previous answers when resuming.
+Phase 2 can start in a fresh chat with the resume alone. Use the target role and Phase 1 audit when supplied. Without an audit, read the resume and select the bullet whose ownership, method or outcome is least clear. For a focused edit, use the supplied bullet. Reuse previous answers when resuming.
 
 ## Goal
 

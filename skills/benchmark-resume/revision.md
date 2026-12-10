@@ -1,8 +1,8 @@
-# Phase 2 — Audit and rewrite (Word export)
+# Phase 2 — Resume Rewrite (Word export)
 
 ## Context
 
-Use the original resume, target role, and any Phase 1 audit and Phase 2 interview notes. Accept the attached resume and report. For a focused edit, start with the supplied bullet. On return, pick up from the last confirmed draft and accepted edits.
+Use the original resume, target role, and any Phase 1 audit and Phase 2 interview notes. A resume alone is sufficient for a standalone rewrite. If there is no report, audit the supplied text directly. For a focused edit, start with the supplied bullet. On return, pick up from the last confirmed draft and accepted edits.
 
 ## Goal
 
@@ -16,9 +16,15 @@ Make the candidate’s strongest relevant work easy to identify and attribute. U
 
 ## Constraints
 
-Work from the existing audit and candidate evidence. Keep peer research and market scoring in Phase 1. Preserve the original wording in an edit ledger alongside evidence, accepted changes and open questions. Leave unrelated sections intact.
+Work from candidate evidence and any available audit. Keep peer research and market scoring in Phase 1. Preserve the original wording in an edit ledger alongside evidence, accepted changes and open questions. Leave unrelated sections intact.
 
 Prioritize edits by likely screening effect, using the target posting to break ties. Use confirmed interview evidence to distinguish individual work from team outcomes, measured figures from estimates, and observed results from expected benefits. Keep original supported wording or omit an unconfirmed detail.
+
+### Writing a stronger bullet
+
+Lead with a precise verb that reflects the candidate’s role. Name what they built, changed or decided. Use one short sentence per claim. When the evidence supports causality, connect the result to the mechanism in plain language. Cut conversational setup such as “I was able to help with.” Use the candidate’s technical vocabulary and give collaborators their share of the credit.
+
+For a measured result, state the baseline and final value with units, or give the count and denominator. Keep the scope visible: one client, one workflow step or one evaluation set. For example, given confirmed timings for one team, “Cut weekly reconciliation from four hours to one by matching invoice IDs automatically.” If only the implementation is confirmed, “Built an invoice matcher that flags unmatched IDs for manual review.” Ask for a missing measurement only if it would change the claim.
 
 ### Revised Word resume template
 

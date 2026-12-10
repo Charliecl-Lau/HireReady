@@ -1,6 +1,6 @@
-# Phase 3 — Dot auto apply
+# Phase 3 — Application Autofill
 
-Run this export for “Start Phase 3” or “Prepare this for my Dot” in the current HireReady conversation. The export ends when the candidate has a download link to the verified ZIP and a message to send with it. Run the job search only in the receiving agent when asked.
+Use this handoff with Dot, Muse, Grok or another personal agent. Run this export for “Start Phase 3” or “Prepare this for my Dot” in the current HireReady conversation. The export ends when the candidate has a download link to the verified ZIP and a message to send with it. Run the job search only in the receiving agent when asked.
 
 ## Application profile
 
@@ -34,7 +34,7 @@ For each job I select, tailor a separate resume from the supplied base. Preserve
 
 Open the employer’s application and autofill supported fields from my confirmed information. Upload and verify the resume for that specific job. Draft written answers from the evidence in the brief. Ask me about missing or ambiguous required answers. Ask whether a new answer applies to this job alone or can be reused. If the site needs my login, verification or manual entry, tell me what I need to complete. If the form cannot be filled, give me the tailored resume and answers.
 
-Stop before submission. Show me the employer and role, exact resume filename, answers entered and any fields still needing attention. Leave the application ready for my review and label its status accurately.
+Only I submit applications manually. Stop before any action that sends an application, including one-click apply, email delivery or a final confirmation. If the next action might send it, hand control to me first. Approval to prepare or review a job never authorizes you to submit it. Show me the employer and role, exact resume filename, answers entered and any fields still needing attention. Leave the application ready for my review and mark it “Awaiting manual submission” when ready. Return control of the filled form to me and remind me to review it and select the final submit button myself.
 
 ## Local questionnaire HTML
 

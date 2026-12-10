@@ -2,7 +2,7 @@
 
 HireReady compares your resume with peers at your career stage, reviews each bullet, and helps you turn the feedback into an editable Word resume.
 
-[Try in chat](#try-in-chat) · [Install the skill](#install-hireready) · [Review a resume](#phase-1--report) · [Rewrite](#phase-2--audit-and-rewrite) · [Prepare for Dot](#phase-3--dot-auto-apply) · [For agents](#for-agents)
+[Try in chat](#try-in-chat) · [Install the skill](#install-hireready) · [Review a resume](#phase-1--report) · [Rewrite](#phase-2--resume-rewrite) · [Autofill applications](#phase-3--application-autofill) · [For agents](#for-agents)
 
 <a id="muse-chat-setup"></a>
 
@@ -53,19 +53,19 @@ Give me an HTML report with a market assessment and a bullet-by-bullet audit.
 Pause so I can review the report before we revise my resume.
 ```
 
-## Phase 2 — Audit and rewrite
+## Phase 2 — Resume Rewrite
 
-After reading the audit, ask:
+Start here in a fresh chat with your resume or a single bullet. A target posting and a previous audit are optional.
 
-> Start with the bullet where one more fact would make the biggest difference. Ask me one question at a time about my responsibility, decisions and results. Keep the confirmed details for the rewrite.
+> Start Phase 2. Start with the bullet where one more fact would make the biggest difference. Ask me one question at a time about my responsibility, decisions and results. Keep the confirmed details for the rewrite.
 
 When you’re ready for the rewrite, ask:
 
-> Rewrite my resume using the audit and the facts I confirmed. Export the editable Word file.
+> Rewrite my resume using my resume and the facts I confirmed. Export the editable Word file.
 
 You can request a rewrite or export at any point, including during the interview.
 
-## Phase 3 — Dot auto apply
+## Phase 3 — Application Autofill
 
 After the report or a later revision, return to the same HireReady chat and ask:
 
@@ -73,7 +73,7 @@ After the report or a later revision, return to the same HireReady chat and ask:
 
 You can also say **Start Phase 3**. Open the application profile prefilled from your resume, review the details, fill in any remaining questions you choose, and select **Save an editable copy**. Everything you enter stays local. You can share the saved profile separately with Dot if you choose.
 
-Download `HireReady-Dot.zip` and attach it in Dot with the message “Open the attached ZIP and follow Start with Dot.txt.” The ZIP contains your latest accepted resume (or the original), the HTML report and any local assets, an application brief with your confirmed facts and corrections, and the starter prompt. Dot finds open roles, tailors a separate resume for the jobs you select, and autofills supported employer forms for your review. The prompt stops before submission.
+Download `HireReady-Dot.zip` and attach it in Dot, Muse, Grok or another personal agent with the message “Open the attached ZIP and follow Start with Dot.txt.” The ZIP contains your latest accepted resume (or the original), the HTML report and any local assets, an application brief with your confirmed facts and corrections, and the starter prompt. The receiving agent finds open roles, tailors a separate resume for the jobs you select, and autofills supported employer forms for your review. The agent holds each application for review. It returns the filled form to you with a reminder to review it and submit manually.
 
 ## Inside the benchmark report
 
@@ -91,7 +91,7 @@ delivers a downloadable HTML report with two tabs.
   a judgment, a proposed rewrite and any detail to confirm. Rewrites preserve
   your voice and make ownership, metrics and time impact clear where supported.
 
-A completed benchmark requires exactly 50 distinct, verified candidates. The search starts with similar schools, career paths and interests, then broadens to recent graduates, career-stage peers and same-school, same-program references as needed.
+The default target is 50 verified unique candidates. To expand the comparison, ask “Benchmark my resume against 100 verified peers.” If the search exhausts eligible sources below your target with at least 45 verified peers, the report gives the actual sample size, its within-sample percentile and the limits of that comparison. Below 45, the report withholds percentiles and Phase 2 remains available. The search starts with similar schools, career paths and interests, then broadens to recent graduates, career-stage peers and same-school, same-program references as needed.
 Public profiles provide context for estimates. The HTML opens locally in your
 browser, and resume parsing happens locally without a third-party ATS service.
 

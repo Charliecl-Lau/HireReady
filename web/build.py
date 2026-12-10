@@ -18,8 +18,9 @@ profile = (SKILL / profile_path).read_text(encoding="utf-8")
 dot = (SKILL / "dot.md").read_text(encoding="utf-8")
 dot = dot.replace(f"[the local questionnaire]({profile_path})", "the local questionnaire appended below")
 (OUT / "HireReady-dot.txt").write_bytes((dot + "\n## Local questionnaire HTML\n\n" + profile).encode())
+(SKILL / "LICENSE").write_bytes((OUT.parent / "LICENSE").read_bytes())
 with ZipFile(OUT / "HireReady.zip", "w") as archive:
-    for relative in ("SKILL.md", "benchmark.md", "interview.md", "revision.md", "dot.md", "assets/report-template.html", profile_path):
+    for relative in ("LICENSE", "SKILL.md", "benchmark.md", "interview.md", "revision.md", "dot.md", "assets/report-template.html", profile_path):
         item = ZipInfo(f"{SKILL.name}/{relative}")
         content = (SKILL / relative).read_text(encoding="utf-8").encode()
         archive.writestr(item, content, compress_type=ZIP_DEFLATED)
