@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Tests stay on the maintainer's computer.
+/tests/
