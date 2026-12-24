@@ -20,37 +20,81 @@ textarea { min-height: 5em; resize: vertical }
 fieldset { margin: 12px 0; border: 1px solid #ccd8d0; padding: 14px }
 legend { padding: 0 5px }
 button { cursor: pointer; padding: 8px 14px; border: 1px solid #426a56; border-radius: 6px; background: white; color: #184331 }
-#save { background: #184331; color: white }
+.primary { background: #184331; color: white }
 :focus-visible { outline: 3px solid #377cbb; outline-offset: 2px }
 #countries { border: 1px solid #788a81; border-radius: 5px; padding: 8px }
 #countries summary { cursor: pointer }
 #countries div { max-height: 15rem; overflow: auto; padding: 6px }
 #countries label { flex-direction: row; align-items: center; padding: 3px }
 #countries input { width: auto; margin: 0 6px 0 0 }
-#authorization { margin-top: 16px }
 [hidden] { display: none !important }
+fieldset > button, details > button, .actions button { margin-top: 12px }
+.actions { display: flex; flex-wrap: wrap; gap: 0 12px }
+#status:not(:empty) { position: sticky; bottom: 12px; padding: 12px 16px; background: #172b24; color: white; border-radius: 8px }
+#status button { margin-left: 12px }
 </style>
 </head>
 <body><main>
 <h1>Application profile</h1>
-<p>Everything you enter stays on this device. Fill in the fields you want to use for applications. Save an editable copy before closing the page. You decide whether to share that file with Dot.</p>
+<p>One optional profile for Resume Benchmark, Resume Rewrite and Auto Apply. Fill in only what you want to reuse, then save it before closing the page.</p>
+<p><strong>What you get.</strong> Saving gives you a short text file, <strong>My application profile.md</strong>. Put it in the folder with your resume, or attach it in chat. Your agent reads and updates that file, not this page. To edit it here again, load it.</p>
+<p><strong>Who can see it.</strong> This page sends nothing over the network. The file is readable text with no password, and an agent that reads it shares it with its provider. Voluntary answers and countries you did not select are saved in a separate file that you keep to yourself. Leave out passwords and government ID numbers.</p>
+<div class="actions"><button type="button" id="load">Load a saved profile</button></div>
+<input type="file" id="file" accept=".md,.txt,.html" aria-label="Saved profile file" hidden>
 <section><h2>Personal information</h2><div class="grid">
-<label>Legal name<input></label><label>Preferred name<input></label>
-<label>Email address<input type="email"></label><label>Phone number<input type="tel"></label>
-<label>Mailing address<textarea></textarea></label><label>LinkedIn profile URL<input type="url"></label>
-<label>GitHub profile URL<input type="url"></label>
+<label>Legal name<input name="personal.legal_name"></label><label>Preferred name<input name="personal.preferred_name"></label>
+<label>Email address<input name="personal.email" type="email"></label><label>Phone number<input name="personal.phone" type="tel"></label>
+<label>Mailing address<textarea name="personal.address"></textarea></label><label>LinkedIn profile URL<input name="personal.linkedin" type="url"></label>
+<label>GitHub profile URL<input name="personal.github" type="url"></label>
+</div></section>
+<section><h2>Job search preferences</h2><div class="grid">
+<label>Target roles<input name="preferences.target_roles"></label><label>Target cities or regions<input name="preferences.target_locations"></label>
+<label>Availability or start date<input name="preferences.availability"></label><label>Work arrangement<input name="preferences.work_arrangement"></label>
+<label>Language to talk to me in<input name="preferences.conversation_language"></label><label>Resume language<input name="preferences.resume_language"></label>
+<label>Filename of your master resume<input name="preferences.master_resume"></label>
 </div></section>
 <section><h2>Education</h2>
-<fieldset><legend>Education entry</legend><div class="grid">
-<label>School or university<input></label><label>Degree<input></label><label>Program or major<input></label>
-<label>Start date<input></label><label>End date or present<input></label>
-</div></fieldset><button type="button" data-add>Add education</button></section>
+<div data-list="education"></div>
+<template data-for="education"><fieldset data-entry><legend>Education entry</legend><div class="grid">
+<label>School or university<input name="school"></label>
+<label>Degree<input name="degree"></label>
+<label>Program or major<input name="program"></label>
+<label>Start date<input name="start"></label>
+<label>End date or present<input name="end"></label>
+</div><button type="button" data-remove>Remove this entry</button></fieldset></template>
+<button type="button" data-add="education">Add education</button></section>
 <section><h2>Work experience</h2>
-<fieldset><legend>Work entry</legend><div class="grid">
-<label>Employer or organization<input></label><label>Job title<input></label><label>Start date<input></label><label>End date or present<input></label>
-<label>Responsibilities and accomplishments<textarea></textarea></label>
-</div></fieldset><button type="button" data-add>Add experience</button></section>
-<section><h2>Skills</h2><label>Which skills would you list on an application?<textarea></textarea></label></section>
+<div data-list="work"></div>
+<template data-for="work"><fieldset data-entry><legend>Work entry</legend><div class="grid">
+<label>Employer or organization<input name="employer"></label>
+<label>Job title<input name="title"></label>
+<label>Start date<input name="start"></label>
+<label>End date or present<input name="end"></label>
+<label>Responsibilities and accomplishments<textarea name="details"></textarea></label>
+</div><button type="button" data-remove>Remove this entry</button></fieldset></template>
+<button type="button" data-add="work">Add experience</button></section>
+<section><h2>Skills</h2><label>Which skills would you list on an application?<textarea name="skills.skills"></textarea></label></section>
+<section><h2>Confirmed resume evidence</h2>
+<p>Facts you confirmed in an interview, so you don’t have to answer twice. A correction replaces the older wording.</p>
+<div data-list="evidence"></div>
+<template data-for="evidence"><fieldset data-entry><legend>Evidence entry</legend><div class="grid">
+<label>Job or project<input name="entry"></label>
+<label>What you confirmed<textarea name="fact"></textarea></label>
+<label>How sure is this?<select name="certainty"><option value="">Select an answer</option><option value="measured">Measured</option><option value="estimated">Estimated</option><option value="qualitative">Confirmed, no measurement</option><option value="disputed">Unresolved or conflicting</option></select></label>
+<label>Your part and who else contributed<input name="ownership"></label>
+<label>Date confirmed<input name="confirmed_on"></label>
+<label>Older wording this corrects<textarea name="replaces"></textarea></label>
+</div><button type="button" data-remove>Remove this entry</button></fieldset></template>
+<button type="button" data-add="evidence">Add evidence</button></section>
+<section><h2>Benchmark reports</h2>
+<p>A pointer to each report. Its judgments are HireReady’s estimates and are never used as facts about you.</p>
+<div data-list="benchmarks"></div>
+<template data-for="benchmarks"><fieldset data-entry><legend>Benchmark report</legend><div class="grid">
+<label>Report filename<input name="report"></label>
+<label>Report date<input name="date"></label>
+<label>Role and hiring market<input name="market"></label>
+</div><button type="button" data-remove>Remove this entry</button></fieldset></template>
+<button type="button" data-add="benchmarks">Add report</button></section>
 <section><h2>Work authorization</h2>
 <p id="country-label">Which countries do you want to work in?</p>
 <details id="countries"><summary aria-describedby="country-label">Select countries</summary>
@@ -305,65 +349,347 @@ button { cursor: pointer; padding: 8px 14px; border: 1px solid #426a56; border-r
 <label><input type="checkbox" value="ZW">Zimbabwe</label>
 <label><input type="checkbox" value="AX">Åland Islands</label></div>
 </details>
-<div class="grid" id="authorization" hidden>
-<label>Are you a citizen of the United States?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>Are you legally authorized to work in the United States?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>Will you now or in the future require employer sponsorship in the United States?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>What is the basis of your U.S. work authorization?<input></label>
-<label>Are you a citizen of Canada?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-</div></section>
-<section><h2>Voluntary self-identification</h2><p>You may leave any question blank or enter “Prefer not to answer.”</p><div class="grid">
-<label>Do you have a disability?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>Do you identify as LGBTQ+?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>What is your gender?<input></label>
-<label>Are you a veteran?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>How would you identify your race?<input></label>
-<label>Are you Hispanic or Latino?<select><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
-<label>How would you describe your sexual orientation? Include all that apply.<textarea></textarea></label>
-<label>What are your pronouns?<input></label>
-</div></section>
-<button id="save" type="button">Save an editable copy</button>
-<noscript>Enable JavaScript in this local file to add entries and save your answers.</noscript>
+<p>Each selected country has its own questions. If you deselect a country, its answers move from your profile to your private answers.</p>
+<div id="authorization"></div>
+<template id="country-template"><fieldset data-country><legend></legend><div class="grid">
+<label>Are you legally authorized to work in this country?<select name="authorized"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>Will you now or in the future require employer sponsorship here?<select name="sponsorship"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>Basis of your work authorization, such as citizenship or a permit<input name="basis"></label>
+<label>Are you a citizen? Answer only if an application needs it.<select name="citizen"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+</div><button type="button" data-clear>Clear this country’s answers</button></fieldset></template>
+</section>
+<section id="voluntary"><h2>Voluntary self-identification</h2>
+<details><summary>Optional. Most people can skip this until an application asks.</summary>
+<p>These answers never go into your profile. Save them to a separate file, <strong>My private answers.md</strong>, and do not attach it in chat. Use it to fill in these questions yourself.</p><div class="grid">
+<label>Do you have a disability?<select name="disability"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>Do you identify as LGBTQ+?<select name="lgbtq"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>What is your gender?<input name="gender"></label>
+<label>Are you a veteran?<select name="veteran"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>How would you identify your race?<input name="race"></label>
+<label>Are you Hispanic or Latino?<select name="hispanic_latino"><option value="">Select an answer</option><option>Yes</option><option>No</option><option>Prefer not to answer</option></select></label>
+<label>How would you describe your sexual orientation? Include all that apply.<textarea name="sexual_orientation"></textarea></label>
+<label>What are your pronouns?<input name="pronouns"></label>
+</div><button type="button" id="save-private">Save private answers</button></details></section>
+<div class="actions"><button class="primary" id="save" type="button">Save my profile</button></div>
+<p id="status" role="status"></p>
+<noscript>Enable JavaScript in this local file to view, edit and save your answers.</noscript>
 </main>
 <script>
-const countries = document.querySelector('#countries');
-const authorization = document.querySelector('#authorization');
-function updateCountries() {
-  const selected = Array.from(countries.querySelectorAll('input:checked'));
-  countries.querySelector('summary').textContent =
-    selected.map(input => input.parentElement.textContent).join(', ') || 'Select countries';
-  authorization.hidden = !selected.some(input => input.value === 'US');
-  if (authorization.hidden) {
-    for (const field of authorization.querySelectorAll('input, select')) field.value = '';
+// The form reads and writes two short Markdown files: the profile, which agents use, and the user's private answers.
+const VERSION = 2;
+const PROFILE = {title: 'My application profile', kind: 'profile'};
+const PRIVATE = {title: 'My private answers', kind: 'private answers'};
+const $ = selector => document.querySelector(selector);
+const LISTS = ['education', 'work', 'evidence', 'benchmarks'];
+const controls = root => [...root.querySelectorAll('input[name], textarea[name], select[name]')];
+const topControls = () => controls(document).filter(c => !c.closest('[data-entry], [data-country], #voluntary'));
+const countryBoxes = () => [...document.querySelectorAll('#countries input')];
+let state = {};      // Last loaded profile, kept so fields this version does not know about survive a save.
+let savedProfile = '', savedPrivate = '';   // What was last loaded or saved, to tell whether anything is unsaved.
+
+function say(message, action, run) {
+  $('#status').textContent = message;
+  if (!action) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = action;
+  button.addEventListener('click', () => { $('#status').textContent = ''; run(); });
+  $('#status').append(button);
+}
+function values(root) {
+  return Object.fromEntries(controls(root).map(c => [c.name, c.value]).filter(([, value]) => value !== ''));
+}
+function setValue(control, value) {
+  if (value === undefined || value === null) value = '';
+  if (control.tagName === 'SELECT') {
+    const option = [...control.options].find(o => o.value.toLowerCase() === String(value).toLowerCase());
+    if (option) value = option.value;
+    else control.add(new Option(value, value));
   }
+  control.value = value;
 }
-countries.addEventListener('change', updateCountries);
-updateCountries();
-for (const button of document.querySelectorAll('[data-add]')) {
-  button.addEventListener('click', () => {
-    const entry = button.parentElement.querySelector('fieldset').cloneNode(true);
-    for (const field of entry.querySelectorAll('input, textarea')) field.value = '';
-    button.before(entry);
-    entry.querySelector('input').focus();
-  });
+// Known fields come from the form. Anything else in the loaded record is carried over.
+function merge(previous, root) {
+  const kept = {...previous};
+  for (const control of controls(root)) delete kept[control.name];
+  return {...kept, ...values(root)};
 }
-document.querySelector('#save').addEventListener('click', () => {
-  const copy = document.documentElement.cloneNode(true);
-  copy.querySelector('#countries').open = false;
-  const fields = document.querySelectorAll('input, textarea, select');
-  copy.querySelectorAll('input, textarea, select').forEach((field, i) => {
-    const value = fields[i].value;
-    if (field.type === 'checkbox') field.toggleAttribute('checked', fields[i].checked);
-    else if (field.tagName === 'TEXTAREA') field.textContent = value;
-    else if (field.tagName === 'SELECT') {
-      for (const option of field.options) option.toggleAttribute('selected', option.value === value);
-    } else field.setAttribute('value', value);
+
+const lastId = {};   // Never reuse a number, so undoing a removal cannot create a duplicate.
+function addEntry(list, record = {}) {
+  const entry = $(`template[data-for="${list}"]`).content.firstElementChild.cloneNode(true);
+  const taken = id => !id || document.querySelector(`[data-list="${list}"] > [data-id="${CSS.escape(id)}"]`);
+  let id = record.id;
+  while (taken(id)) id = `${list}-${lastId[list] = (lastId[list] || 0) + 1}`;
+  entry.dataset.id = id;
+  entry.record = record;
+  for (const control of controls(entry)) setValue(control, record[control.name]);
+  entry.querySelector('[data-remove]').addEventListener('click', () => {
+    const marker = document.createComment('removed');
+    entry.replaceWith(marker);
+    $(`[data-add="${list}"]`).focus();
+    say('Entry removed.', 'Undo', () => {
+      if (marker.isConnected) marker.replaceWith(entry);
+      entry.querySelector('[name]').focus();
+    });
   });
-  const file = new Blob(['<!doctype html>\n', copy.outerHTML], {type: 'text/html'});
+  $(`[data-list="${list}"]`).append(entry);
+  return entry;
+}
+
+function countryGroup(code, record = {}) {
+  let group = $(`[data-country="${code}"]`);
+  if (group) return group;
+  group = $('#country-template').content.firstElementChild.cloneNode(true);
+  group.dataset.country = code;
+  group.record = record;
+  const box = countryBoxes().find(b => b.value === code);
+  group.querySelector('legend').textContent = box ? box.parentElement.textContent.trim() : code;
+  for (const control of controls(group)) setValue(control, record[control.name]);
+  group.querySelector('[data-clear]').addEventListener('click', () => {
+    const before = values(group);
+    for (const control of controls(group)) control.value = '';
+    say('Answers cleared.', 'Undo', () => {
+      for (const control of controls(group)) setValue(control, before[control.name]);
+    });
+  });
+  $('#authorization').append(group);
+  return group;
+}
+// A country the list does not know, typed into the file by hand, counts as selected so it stays visible.
+const isSelected = code => countryBoxes().find(b => b.value === code)?.checked ?? true;
+function updateCountries() {
+  const selected = countryBoxes().filter(b => b.checked);
+  $('#countries summary').textContent = selected.map(b => b.parentElement.textContent.trim()).join(', ') || 'Select countries';
+  for (const box of selected) countryGroup(box.value);
+  for (const group of document.querySelectorAll('[data-country]')) group.hidden = !isSelected(group.dataset.country);
+}
+function countryAnswers(selected) {
+  return Object.fromEntries([...document.querySelectorAll('[data-country]')]
+    .filter(group => isSelected(group.dataset.country) === selected)
+    .map(group => [group.dataset.country, merge(group.record, group)])
+    .filter(([, answers]) => selected || Object.keys(answers).length));
+}
+
+function collect() {
+  const profile = structuredClone(state);
+  for (const control of topControls()) {
+    const [section, key] = control.name.split('.');
+    (profile[section] ||= {})[key] = control.value;
+  }
+  for (const list of LISTS) {
+    profile[list] = [...document.querySelectorAll(`[data-list="${list}"] > [data-entry]`)]
+      .map(entry => ({...merge(entry.record, entry), id: entry.dataset.id}))
+      .filter(record => Object.keys(record).length > 1);
+  }
+  profile.work_authorization = countryAnswers(true);
+  return profile;
+}
+function collectPrivate() {
+  return {voluntary: merge($('#voluntary').record, $('#voluntary')), work_authorization: countryAnswers(false)};
+}
+function fill(profile, own = collectPrivate()) {
+  state = structuredClone(profile);
+  for (const control of topControls()) {
+    const [section, key] = control.name.split('.');
+    setValue(control, profile[section]?.[key]);
+  }
+  for (const list of LISTS) {
+    $(`[data-list="${list}"]`).replaceChildren();
+    for (const record of profile[list] || []) addEntry(list, record);
+  }
+  for (const list of ['education', 'work']) if (!(profile[list] || []).length) addEntry(list);
+  const selected = profile.work_authorization || {};
+  $('#authorization').replaceChildren();
+  for (const box of countryBoxes()) box.checked = box.value in selected;
+  // The profile wins when both files answer for the same country.
+  for (const [code, answers] of Object.entries({...own.work_authorization, ...selected})) countryGroup(code, answers);
+  $('#voluntary').record = own.voluntary || {};
+  for (const control of controls($('#voluntary'))) setValue(control, own.voluntary?.[control.name]);
+  updateCountries();
+}
+
+// Markdown format: "## Section", "### entry-id", "- Field: value". Longer values continue on lines indented by two spaces.
+const PROPER = {linkedin: 'LinkedIn', github: 'GitHub'};
+const toLabel = key => PROPER[key] || (key[0].toUpperCase() + key.slice(1)).replaceAll('_', ' ');
+const toKey = label => label.trim().toLowerCase().replace(/\s+/g, '_');
+function toMarkdown(data, {title, kind}, saved = new Date()) {
+  const fields = record => Object.entries(record)
+    .filter(([key, value]) => key !== 'id' && String(value ?? '').trim())
+    .map(([key, value]) => `- ${toLabel(key)}: ${String(value).trim().split(/\r?\n/).map(l => l.trimEnd()).join('\n  ')}`);
+  const lines = [`# ${title}`, '', `HireReady ${kind}, version ${VERSION}. Saved ${saved.toISOString().slice(0, 16).replace('T', ' ')} UTC.`];
+  for (const [section, content] of Object.entries(data)) {
+    let body;
+    if (Array.isArray(content)) body = content.flatMap(record => ['', `### ${record.id}`, '', ...fields(record)]);
+    else if (section === 'work_authorization') {
+      body = Object.entries(content).flatMap(([code, answers]) => {
+        const name = countryBoxes().find(b => b.value === code)?.parentElement.textContent.trim();
+        const answered = fields(answers);
+        return ['', `### ${name ? `${code} ${name}` : code}`, ...(answered.length ? ['', ...answered] : [])];
+      });
+    } else {
+      body = fields(content);
+      if (body.length) body.unshift('');
+    }
+    if (body.length) lines.push('', `## ${toLabel(section)}`, ...body);
+  }
+  return lines.join('\n') + '\n';
+}
+function fromMarkdown(text) {
+  const data = {};
+  let section, record, field, blank = 0;
+  const append = (key, line) => { record[key] = record[key] ? `${record[key]}\n${line}` : line; };
+  for (const line of text.replace(/^\ufeff/, '').split(/\r?\n/)) {
+    if (!line.trim()) { blank++; continue; }
+    const blanks = blank, heading = line.match(/^(##|###)\s+(.+?)\s*$/), item = line.match(/^[-*] ([A-Za-z][\w ]{0,40}):(?!\/\/)\s*(.*)$/);
+    blank = 0;
+    if (heading?.[1] === '##') {
+      section = toKey(heading[2]);
+      record = data[section] ||= LISTS.includes(section) ? [] : {};
+      field = null;
+    } else if (heading && section) {
+      if (section === 'work_authorization') {
+        const box = countryBoxes().find(b => heading[2].split(/\s/)[0] === b.value || heading[2] === b.parentElement.textContent.trim());
+        record = data[section][box ? box.value : heading[2]] ||= {};
+      } else {
+        if (!Array.isArray(data[section])) data[section] = Object.keys(data[section]).length ? [{id: 'general', ...data[section]}] : [];
+        data[section].push(record = {id: heading[2]});
+      }
+      field = null;
+    } else if (!section) continue;
+    else {
+      // Text directly under a list section has no entry yet, so give it one.
+      if (Array.isArray(record)) data[section].push(record = {id: `${section}-1`});
+      if (item) {
+        field = toKey(item[1]);
+        append(field, item[2].trim());
+      } else if (field && /^\s/.test(line)) append(field, '\n'.repeat(blanks) + line.replace(/^(\t| {1,2})/, ''));
+      else { field = null; append(section === 'skills' ? 'skills' : 'notes', line.replace(/^[-*]\s+/, '').trim()); }
+    }
+  }
+  return data;
+}
+
+// Profiles saved before version 2 have no field names, so match them by their original labels.
+const OLD_LABELS = {
+  'Legal name': 'personal.legal_name', 'Preferred name': 'personal.preferred_name', 'Email address': 'personal.email',
+  'Phone number': 'personal.phone', 'Mailing address': 'personal.address', 'LinkedIn profile URL': 'personal.linkedin',
+  'GitHub profile URL': 'personal.github', 'Which skills would you list on an application?': 'skills.skills',
+  'School or university': 'education.school', 'Degree': 'education.degree', 'Program or major': 'education.program',
+  'Employer or organization': 'work.employer', 'Job title': 'work.title', 'Responsibilities and accomplishments': 'work.details',
+  'Are you a citizen of the United States?': 'US.citizen', 'Are you legally authorized to work in the United States?': 'US.authorized',
+  'Will you now or in the future require employer sponsorship in the United States?': 'US.sponsorship',
+  'What is the basis of your U.S. work authorization?': 'US.basis', 'Are you a citizen of Canada?': 'CA.citizen',
+  'Do you have a disability?': 'voluntary.disability', 'Do you identify as LGBTQ+?': 'voluntary.lgbtq',
+  'What is your gender?': 'voluntary.gender', 'Are you a veteran?': 'voluntary.veteran',
+  'How would you identify your race?': 'voluntary.race', 'Are you Hispanic or Latino?': 'voluntary.hispanic_latino',
+  'How would you describe your sexual orientation? Include all that apply.': 'voluntary.sexual_orientation',
+  'What are your pronouns?': 'voluntary.pronouns'
+};
+function readOldProfile(page) {
+  const profile = {personal: {}, education: [], work: [], skills: {}, work_authorization: {}}, voluntary = {};
+  let unmatched = 0;
+  const place = (label, value, entry) => {
+    let path = OLD_LABELS[label];
+    if (entry && label === 'Start date') path = 'entry.start';
+    if (entry && label === 'End date or present') path = 'entry.end';
+    if (!path) { unmatched++; return; }
+    const [section, key] = path.split('.');
+    if (entry) entry[key] = value;
+    else if (section === 'voluntary') voluntary[key] = value;
+    else if (section in profile) profile[section][key] = value;
+    else (profile.work_authorization[section] ||= {})[key] = value;
+  };
+  const entries = new Map();
+  for (const control of page.querySelectorAll('input, textarea, select')) {
+    if (control.type === 'checkbox') {
+      if (control.checked) profile.work_authorization[control.value] ||= {};
+      continue;
+    }
+    if (!control.value) continue;
+    const box = control.closest('fieldset');
+    if (box && !entries.has(box)) {
+      const list = box.querySelector('legend')?.textContent.trim() === 'Work entry' ? 'work' : 'education';
+      entries.set(box, {});
+      profile[list].push(entries.get(box));
+    }
+    const label = control.closest('label')?.firstChild?.textContent.trim();
+    place(label, control.value, entries.get(box));
+  }
+  return {profile, own: {voluntary}, unmatched};
+}
+function readFile(text) {
+  if (/^\s*</.test(text)) {
+    const page = new DOMParser().parseFromString(text, 'text/html');
+    if (!page.querySelector('#countries input')) throw new Error('not a profile');
+    return readOldProfile(page);
+  }
+  const isPrivate = new RegExp(`^\\ufeff?\\s*# ${PRIVATE.title}`, 'i').test(text);
+  if (!isPrivate && !new RegExp(`^\\ufeff?\\s*# ${PROFILE.title}`, 'i').test(text)) throw new Error('not a profile');
+  const version = Number(text.match(/^HireReady [a-z ]+, version (\d+)/m)?.[1] || VERSION);
+  return {[isPrivate ? 'own' : 'profile']: fromMarkdown(text), version};
+}
+function loadText(text) {
+  let loaded;
+  try { loaded = readFile(text); } catch { say('That file is not a HireReady profile. Nothing was changed.'); return false; }
+  if (loaded.version > VERSION) {
+    say('That profile was saved by a newer version of HireReady. Nothing was changed.');
+    return false;
+  }
+  if (unsaved() && !confirm('Replace the answers on this page with the saved file?')) return false;
+  // Each file covers its own answers, so loading one keeps what the other one filled in.
+  fill(loaded.profile || collect(), loaded.own || collectPrivate());
+  if (!loaded.version) {
+    say(loaded.unmatched
+      ? `Older profile loaded, but ${loaded.unmatched} answer(s) could not be matched. Keep the old file and check them.`
+      : 'Older profile loaded. Save it to get the new My application profile.md. Your original file is unchanged.');
+    return true;
+  }
+  if (loaded.own) savedPrivate = privateBody();
+  else savedProfile = profileBody();
+  say(loaded.own ? 'Private answers loaded.' : 'Profile loaded. Your original file is unchanged.');
+  return true;
+}
+
+const profileText = () => toMarkdown(collect(), PROFILE);
+const privateText = () => toMarkdown(collectPrivate(), PRIVATE);
+// Everything after the title and date, so an unchanged file compares as equal. Empty when there is nothing to save.
+const body = text => text.split('\n').slice(3).join('\n').trim();
+const profileBody = () => body(profileText()), privateBody = () => body(privateText());
+const unsaved = () => profileBody() !== savedProfile || privateBody() !== savedPrivate;
+function download(text, name, type) {
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(file);
-  link.download = 'My application profile.html';
+  link.href = URL.createObjectURL(new Blob([text], {type}));
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+for (const button of document.querySelectorAll('[data-add]')) {
+  button.addEventListener('click', () => { addEntry(button.dataset.add).querySelector('[name]').focus(); });
+}
+$('#countries').addEventListener('change', updateCountries);
+$('#load').addEventListener('click', () => $('#file').click());
+$('#file').addEventListener('change', async event => {
+  const [file] = event.target.files;
+  if (file) loadText(await file.text());
+  event.target.value = '';
 });
+function savePrivate() {
+  if (!privateBody()) { say('There are no private answers to save.'); return; }
+  download(privateText(), `${PRIVATE.title}.md`, 'text/markdown');
+  savedPrivate = privateBody();
+  say('Save started. Check your downloads for My private answers.md. Keep it to yourself.');
+}
+$('#save-private').addEventListener('click', savePrivate);
+$('#save').addEventListener('click', () => {
+  download(profileText(), `${PROFILE.title}.md`, 'text/markdown');
+  savedProfile = profileBody();
+  const next = 'Save started. Check your downloads for My application profile.md, then move it to the folder with your resume or attach it in chat.';
+  if (privateBody() && privateBody() !== savedPrivate) say(`${next} Your private answers are not in it.`, 'Save private answers', savePrivate);
+  else say(next);
+});
+addEventListener('beforeunload', event => { if (unsaved()) event.preventDefault(); });
+
+fill({}, {});
 </script></body></html>

@@ -1,10 +1,8 @@
 interface:
   display_name: HireReady
-  short_description: Scan for ATS issues and benchmark against verified peers.
+  short_description: Benchmark a resume, rewrite it, or prepare job applications.
   default_prompt: |
-    Use HireReady (benchmark-resume) to compare my resume with peers at my career stage.
-    Give me an HTML report with a market assessment and a bullet-by-bullet audit.
-    Pause so I can review the report before we revise my resume.
+    Use HireReady (benchmark-resume). Show me the quick start and let me choose Resume Benchmark, Resume Rewrite or Auto Apply.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
